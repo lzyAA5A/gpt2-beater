@@ -73,6 +73,17 @@ OVERALL: WIN BOTH
 | Round 2（放弃，见下） | +fineweb004/005 + 干净维基 | 到 73,800 主动停 | wiki 无收益，fineweb 退到 3.234 |
 | Round 3 stage A（域适应） | PTB 风格维基 39% / 干净维基 32% / fineweb 29%，lr 4e-4 | 64,000→82,000 | 3.1517 |
 | Round 3 stage B（退火） | fineweb 60% / PTB 40%，lr 1.5e-4→1.5e-5 | 82,000→94,000 | **3.0878**（最佳） |
+| Round 4（补短板，**已暂停**） | fineweb 006-008 45% / 自然维基 27% / Gutenberg 小说 19% / PTB 维基 9%，lr 1.5e-4→1.5e-5 | 94,000→94,660 暂停 | val 3.16（阶段中，45% fineweb 时纯 fineweb val 必然回升） |
+
+**Round 4 暂停原因与恢复方式**：独立评测暴露三个短板（自然排版 WikiText-103 输 1.79%、
+LAMBADA 输 7.6 分、自留 fineweb 只薄胜 +0.07%），于是按短板定制了 1.1B token 的语料
+`data/tok4`（含 2332 本 Gutenberg 小说，分 natural/ptb 两种风格，排除 #1342 以免污染
+Pride & Prejudice 评测；LAMBADA 污染自查 `tools/check_lambada_contamination.py` 命中 0/100）。
+跑到 94,660 步时 GPU 开始**热限频**：87 °C、SM 时钟 1500 / 3090 MHz、
+`clocks_throttle_reasons.active = 0x20`（SW Thermal Slowdown），
+吞吐从 24k 掉到 16.8k tok/s，ETA 从 12.5h 变 18h，因此手动暂停（权重在 `out4/ckpt.pt`）。
+恢复只需重跑 `tools/train4.ps1`（会自动从 `out4/ckpt.pt` 续上）；跑完还要接一段
+fineweb 重的收尾退火，否则自留集上那 0.07% 的薄胜会被这段维基/小说比例冲掉。
 
 **WikiText-103 上的关键发现（值得记下）**：Round 1 结束时 wikitext ce 3.757（远输 GPT-2）。
 根因不是「没喂维基数据」，而是 **WikiText-103 test 是 PTB 风格的预切分文本**

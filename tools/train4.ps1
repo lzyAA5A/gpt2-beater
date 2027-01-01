@@ -1,13 +1,17 @@
 # Round-4: targeted continuation training (fix the three losses from the
 # independent eval: natural-format wikitext BPB, LAMBADA/novel domain, thin
 # fineweb margin).  Corpus = data\tok4 (see tools\make_tok4.py).
-# Resumes from the eval champion out\model_final.pt (iter 94000).
-# Usage: powershell -File tools\train4.ps1 -Iters 33000 -Lr 1.5e-4 -MinLr 1.5e-5
+# Resumes from the eval champion out\model_final.pt (iter 94000) on a first
+# run; if out4\ckpt.pt already exists (earlier run paused on 2027-01-01 after
+# 500 iters because the GPU was thermally throttling at 87C: 1500 vs 3090 MHz,
+# throttle reason 0x20 = SW Thermal Slowdown, 24k -> 16.8k tok/s) it resumes
+# from that checkpoint instead.  So re-running this script = continue training.
+# Usage: powershell -File tools\train4.ps1 -Iters 33000
 param(
     [int]$Iters = 33000,
     [string]$Lr = '1.5e-4',
     [string]$MinLr = '1.5e-5',
-    [string]$InitFrom = 'F:\1231\gpt2-beater\out\model_final.pt',
+    [string]$InitFrom = '',
     [string]$TrainGlob = 'F:\1231\gpt2-beater\data\tok4\*.bin',
     [string]$OutDir = 'F:\1231\gpt2-beater\out4'
 )
@@ -17,7 +21,12 @@ Set-Location $root
 $log  = Join-Path $root 'data\train4.log'
 $err  = Join-Path $root 'data\train4.err'
 $wlog = Join-Path $root 'data\watch4.log'
+if (-not $InitFrom) {
+    $prev = Join-Path $OutDir 'ckpt.pt'
+    if (Test-Path $prev) { $InitFrom = $prev } else { $InitFrom = 'F:\1231\gpt2-beater\out\model_final.pt' }
+}
 if (-not (Test-Path $InitFrom)) { Write-Error "no $InitFrom"; exit 1 }
+Write-Host "[train4] init from $InitFrom"
 $iter = [int](python -c "import torch;print(torch.load(r'$InitFrom',map_location='cpu',weights_only=False).get('iter_num',0))")
 $maxIters = $iter + $Iters
 $warm = $iter + 400
