@@ -1,0 +1,18 @@
+de-PTB（自然排版）WikiText-103 test —— 复核「格式红利」用
+======================================================================
+生成方式: python tools\deptb.py data\raw\wikitext103_test.txt data\raw\wikitext103_test_natural.txt
+           ([deptb] 1289979 -> 1248789 chars)
+协议: ctx 1024, batch 4, bf16, 非重叠窗口, 同一份文本 (bytes 1,250,823)
+
+gpt2 : tokens 276480  nats 918556.83  ce 3.32233  PPL 27.72  BPB 1.05946
+ours : tokens 288768  nats 935053.57  ce 3.23808  PPL 25.48  BPB 1.07849
+
+对照：官方 PTB 排版版本（data\final_compare.txt）
+gpt2 : ce 3.42035  PPL 30.58  BPB 1.08332
+ours : ce 3.23932  PPL 25.52  BPB 1.07043
+
+结论:
+  * 我方 ce 对排版几乎不敏感: 3.23932 -> 3.23808  (Δ -0.0012)
+  * GPT-2 在 PTB 排版上吃亏:   3.42035 -> 3.32233  (Δ -0.0980)
+  => 官方格式上那 1.19% 的 BPB 领先，主要来自「我们没被格式罚分」;
+     在排版中性的版本上 GPT-2 BPB 反超 1.79%。
