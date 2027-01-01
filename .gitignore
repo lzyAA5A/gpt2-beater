@@ -1,0 +1,13 @@
+# 数据（8 GB parquet + 数 GB token 分片）—— 用 tools/ 里的脚本重新下载/分词即可
+data/
+
+# 训练检查点（968 MB / 个，含优化器状态）与 fp32 权重存档
+# 只有 fp16 交付权重进仓库（走 Git LFS）
+out/*
+!out/model_fp16.pt
+
+__pycache__/
+*.pyc
+*.tmp
+
+out_smoke/

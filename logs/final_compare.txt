@@ -1,0 +1,18 @@
+[compare] C:\Users\asus\AppData\Local\Programs\Python\Python310\python.exe -u F:\1231\gpt2-beater\eval\eval_bpb.py --which ours --ckpt F:\1231\gpt2-beater\out\model_fp16.pt --text F:\1231\gpt2-beater\data\raw\wikitext103_test.txt --ctx 1024 --batch 4 --json-out F:\1231\gpt2-beater\data\eval_ours_wikitext103_test.json
+[compare] C:\Users\asus\AppData\Local\Programs\Python\Python310\python.exe -u F:\1231\gpt2-beater\eval\eval_bpb.py --which gpt2 --text F:\1231\gpt2-beater\data\raw\wikitext103_test.txt --ctx 1024 --batch 4 --json-out F:\1231\gpt2-beater\data\eval_gpt2_wikitext103_test.json
+[compare] C:\Users\asus\AppData\Local\Programs\Python\Python310\python.exe -u F:\1231\gpt2-beater\eval\eval_bpb.py --which ours --ckpt F:\1231\gpt2-beater\out\model_fp16.pt --text F:\1231\gpt2-beater\data\raw\heldout_fw_nl.txt --ctx 1024 --batch 4 --json-out F:\1231\gpt2-beater\data\eval_ours_heldout_fineweb.json
+[compare] C:\Users\asus\AppData\Local\Programs\Python\Python310\python.exe -u F:\1231\gpt2-beater\eval\eval_bpb.py --which gpt2 --text F:\1231\gpt2-beater\data\raw\heldout_fw_nl.txt --ctx 1024 --batch 4 --json-out F:\1231\gpt2-beater\data\eval_gpt2_heldout_fineweb.json
+
+==============================================================================
+dataset              model        BPB       PPL    ce/tok  bytes/tok
+------------------------------------------------------------------------------
+wikitext103_test     gpt2      1.0833     30.58    3.4204      4.555
+wikitext103_test     ours      1.0704     25.52    3.2393      4.366
+heldout_fineweb      gpt2      1.0352     27.25    3.3051      4.606
+heldout_fineweb      ours      1.0344     26.30    3.2696      4.560
+==============================================================================
+wikitext103_test: BPB ours 1.0704 vs gpt2 1.0833 -> WIN (+1.19%)
+heldout_fineweb: BPB ours 1.0344 vs gpt2 1.0352 -> WIN (+0.07%)
+wikitext103_test: PPL ours 25.52 vs gpt2 30.58 -> WIN (+16.56%)
+heldout_fineweb: PPL ours 26.30 vs gpt2 27.25 -> WIN (+3.49%)
+OVERALL: WIN BOTH

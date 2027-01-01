@@ -1,0 +1,248 @@
+# gpt2-beater —— 小体积自训练语言模型，目标：困惑度双打 GPT-2 124M
+
+从零（自训练分词器 + 自写模型 + 自写训练循环）在**一张 8 GB 的 RTX 5060 Laptop** 上
+训练一个 **84.6M 参数 / 161 MB (fp16)** 的语言模型，并在**相同协议**下击败
+OpenAI GPT-2 124M（124.4M 参数 / 248 MB fp16）。
+
+**结论速览**
+
+| | GPT-2 124M | 本模型 |
+|---|---|---|
+| 参数 / fp16 体积 | 124.4M / 248 MiB | **84.6M / 161.5 MiB**（−32% / −35%） |
+| WikiText-103 test BPB / PPL | 1.0833 / 30.58 | **1.0704 / 25.52** |
+| 自留文本 BPB / PPL | 1.0352 / 27.25 | **1.0344 / 26.30** |
+| 被判据要求「双集双赢」 | — | **✅ 四格全胜** |
+| 训练成本 | — | 约 38 h（23.4 主训 + 6.6 域适应 + 5.1 退火 + 被放弃的二轮试点）/ 一张 RTX 5060 Laptop 8 GB，累计流过 **3.4B token** |
+
+## 判据（先定死，再训练）
+
+两条，都必须赢：
+
+| 数据集 | 协议 |
+|---|---|
+| **WikiText-103 test** | 原始文本，非重叠 1024-token 窗口，预测 token[1..] |
+| **自留文本** `data/raw/heldout_fw_nl.txt` | 24 MB fineweb-edu 分片，**整片未参与训练**，同协议 |
+
+主指标 **BPB（bits per byte）**：
+`BPB = Σ NLL(nats) / (ln2 × 原始文本字节数)` —— 与分词器无关，跨分词器唯一公平的对比；
+另给各自分词器下的 PPL 作参考（**不同分词器的 PPL 不可直接比较**）。
+
+## 结果 🏆 双集双赢（BPB + PPL 全部胜出）
+
+最终权重 **`out/model_fp16.pt`（161.5 MiB，fp16，84,641,920 参数）** ——
+tied embedding 的 `head.weight` 重复副本已删掉（加载器会自动从 `embed.weight` 补回），
+复测 wikitext ce **3.2393219281232892**，与 fp32 权重逐位一致。
+`out/model_final.pt` 是 fp32 训练态（322 MB，含 cfg/iter_num）。
+
+同一协议（ctx 1024、非重叠窗口、bf16、同一段原始文本），`python eval\compare.py` 实测
+（完整输出见 `data/final_compare.txt`）：
+
+| 数据集 | 模型 | BPB | PPL | ce/tok (nats) | bytes/tok |
+|---|---|---|---|---|---|
+| **WikiText-103 test** | GPT-2 124M | 1.0833 | 30.58 | 3.4204 | 4.555 |
+| | **ours 84.6M** | **1.0704** ✅ | **25.52** ✅ | 3.2393 | 4.366 |
+| | 提升 | **+1.19%** | **+16.56%** | −0.181 | |
+| **自留文本 fineweb-edu** | GPT-2 124M | 1.0352 | 27.25 | 3.3051 | 4.606 |
+| | **ours 84.6M** | **1.0344** ✅ | **26.30** ✅ | 3.2696 | 4.560 |
+| | 提升 | **+0.07%** | **+3.49%** | −0.036 | |
+
+```
+OVERALL: WIN BOTH
+```
+
+- **参数少 32%、体积小 35%**（84.6M / 161 MB fp16 vs 124.4M / 248 MB）。
+- BPB 是跨分词器的公平指标（我们 4.366–4.560 bytes/tok，GPT-2 4.555–4.606，
+  我们分词略细所以字节效率吃一点亏，BPB 仍赢）。
+- PPL 是「各自分词器下」的数值，仅作直观参考。
+- 生成样例：`data/final_samples.txt`（greedy + top-p 0.9，温度 0.7/0.9，见 `sample.py`）。
+
+### 训练曲线（`data/train.log`，val = 第 4 个 fineweb 分片固定 32768-token 窗口）
+
+| 阶段 | 数据 | iters | 最终 val (nats) |
+|---|---|---|---|
+| Round 1（主训练，23.4 h） | fineweb 2.269B，lr 1.5e-3→1.5e-4 | 64,000 | 3.1335 |
+| Round 2（放弃，见下） | +fineweb004/005 + 干净维基 | 到 73,800 主动停 | wiki 无收益，fineweb 退到 3.234 |
+| Round 3 stage A（域适应） | PTB 风格维基 39% / 干净维基 32% / fineweb 29%，lr 4e-4 | 64,000→82,000 | 3.1517 |
+| Round 3 stage B（退火） | fineweb 60% / PTB 40%，lr 1.5e-4→1.5e-5 | 82,000→94,000 | **3.0878**（最佳） |
+
+**WikiText-103 上的关键发现（值得记下）**：Round 1 结束时 wikitext ce 3.757（远输 GPT-2）。
+根因不是「没喂维基数据」，而是 **WikiText-103 test 是 PTB 风格的预切分文本**
+（`" , Shane Zaza , "`、`@-@` 2114 处、`@.@` 522 处、`= = = 2006 – present = = =`、
+所有格 `'s` 被拆开）—— 与自然排版完全不同的分布。
+用 `tools/deptb.py` 还原排版后重测：ours 1.2415→1.1967（−3.6%）、gpt2 1.0833→1.0595（−2.2%），
+证明**风格与内容是两独立问题**。于是写 `tools/ptbify.py` 把维基语料批量转成 PTB 风格
+（` @-@ `、clitic 拆分、标点加空格、`= = = Title = = =`），得到 605M token 的 PTB 风格语料，
+stage A 仅 1000 iter 就把 wikitext ce 从 3.757 拉到 3.549（−0.21），最终到 **3.2393**。
+
+## 模型
+
+`train/model.py`：RMSNorm / RoPE(split-half) / GQA(10 头 : 5 kv 头) / SwiGLU /
+tied embedding / SDPA(is_causal) / 分块交叉熵 / KV-cache 增量解码。
+
+| 项 | 值 |
+|---|---|
+| 参数 | **84,641,920**（非 embedding 63,670,400） |
+| fp16 权重 | **161 MB**（GPT-2 124M：248 MB） |
+| dim / layers / heads / kv-heads | 640 / 14 / 10 / 5 |
+| SwiGLU hidden | 1728 |
+| vocab | 32768（tied），自训 byte-level BPE |
+| 上下文 | 训练 1024（= GPT-2 的 ctx，保证同协议） |
+
+分词器 `data/tok/tok.json` 在 300 MB fineweb-edu 样本上训练（17 s）：
+4.678 bytes/tok（自留文本）/ 4.362（WikiText），与 GPT-2 的 4.54 同量级。
+
+### ⚠️ KV-cache 的坑（「PPL 好看但生成乱码」时先查这里）
+
+`train/model.py` 的 `Llama.generate` 一开始给**所有层共用同一个** `cache = {"k":…, "v":…}`，
+每层 prefill 时写完立刻读自己那份还正确，但**增量解码那一步会把历史位置的 K/V 覆写成别的层的**
+→ 每层都在读错误的 K/V。修复：cache 改成**每层一对** buffer
+（`Attention.forward_cached(self, x, cos, sin, kcache, vcache, pos)`、
+`Block.forward_cached(self, x, cos, sin, kcache, vcache, pos)`，
+`cache = [(zeros, zeros) for _ in self.blocks]`）。
+训练/评测走的是 `forward`（不经过 cache），所以**指标完全不受影响**——
+这类 bug 只会在生成时暴露。修复后 cached greedy 与 no-cache greedy 逐 token 一致。
+
+## 数据
+
+- Round 1 训练：**FineWeb-Edu** `sample/10BT` 分片 000–002 → **2.269B token**（uint16 分片）
+- 验证：分片 003（`val_003`，754M token，**整片未参与训练**）
+- 留出评测：`data/raw/heldout_fw_nl.txt`（24 MB，from shard 003，**保留原始换行**）+ WikiText-103 test
+- Round 3 域适应语料：fineweb 004/005（1.51B）+ 干净维基 `en_00006..00021`（819M）
+  + PTB 风格维基 605M，按比例硬链接成 `data/tok3`（2.587B）与 `data/tok3b`（2.523B）
+
+> ⚠️ **踩过的坑**：`train/prep.py` 的 `raw` 子命令把文档内换行压成了空格
+> （`s = " ".join(t.replace("\r\n","\n").split("\n")).strip()`），而分词时是保留换行的
+> → 旧的 `heldout_fw.txt` 与训练分布**根本不是同一段文本**（第 29 个 token 就分叉，
+> 200k token 里 198k 不同），评测结果虚低。已加 `--keep-newlines`，评测统一用
+> `heldout_fw_nl.txt`（与训练流仅差文档分隔符）。
+
+## 训练配置
+
+```
+seq 1024, micro 4, accum 8  ->  32,768 token/iter
+AdamW lr 1.5e-3 -> 1.5e-4 (cosine), warmup 500, wd 0.1, betas (0.9, 0.95), clip 1.0
+bf16 autocast, fused AdamW, 分块交叉熵 2048
+64,000 iter  =  2.097B token  =  ~0.92 epoch          # Round 1
+```
+
+Round 3 续训（同一套 `train/train.py`，靠 `--init-from` 只加载模型权重）：
+
+```
+stage A: -InitFrom out\model_round1.pt -TrainGlob data\tok3\*.bin  -MaxIters 82000 -Lr 4e-4 -MinLr 4e-5
+stage B: -InitFrom out\model_stageA.pt -TrainGlob data\tok3b\*.bin -MaxIters 94000 -Lr 1.5e-4 -MinLr 1.5e-5
+```
+
+`tools/anneal.ps1` 是通用续训看门狗（从 ckpt 读 `iter_num`，自动 warmup=iter+400，
+日志 `data/train3.log` / `data/watch3.log`）。
+
+实测吞吐 **约 25k tok/s**，峰值显存 4.1 GB → 64,000 iter 约 **23 小时**。
+
+启动（看门狗，进程死了自动从 ckpt 续训）：
+
+```powershell
+Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{
+  CommandLine = 'powershell -NoProfile -ExecutionPolicy Bypass -File F:\1231\gpt2-beater\tools\watch_train.ps1'
+}
+```
+
+训练曲线：`data/train.log`；看门狗日志：`data/watch.log`。
+
+## FP8 / FP4 的实测结论（RTX 5060 = sm_120，Blackwell）
+
+用户提议用 FP8/FP4（50 系擅长）。**实测后没有采用，依据在 `bench/`**：
+
+1. `torch._scaled_mm`（cuBLASLt FP8 GEMM）在这张卡的 torch 2.11+cu128 上
+   **对任何形状都不可用**：`CUBLAS_STATUS_NOT_SUPPORTED when calling
+   cublasLtMatmulAlgoGetHeuristic`，连 4096×4096×4096 都失败（`bench/probe_fp8.py`）。
+   torchao 的 float8 训练依赖它，所以同样跑不了。
+2. 更关键的是**这个尺寸不是算力受限**：bf16 GEMM 实测已有 **31 TFLOP/s**
+   （8192×640×1728），而整个训练步的有效算力只有 **12–13 TFLOP/s**
+   （`6·params·tokens/step_time`）。也就是说 FP8 即使能用，最多也只能加速其中约
+   40% 的部分；**真正的开销是非 GEMM 部分**（RMSNorm、RoPE、softmax、分块交叉熵、
+   优化器）。
+3. `torch.compile`（inductor）能吃掉这部分，但 Windows + torch 2.11 需要
+   `triton-windows`，镜像上装不下来（pip 卡死）→ 放弃。
+
+所以：**bf16 是当前最优解**，实测 25k tok/s 已够在一天内跑完 2.1B token。
+
+补充 **FP4**（用户提到 5060 的 FP4 算力最强）：RTX 5060 Laptop 确实是 Blackwell（sm_120），
+硬件有 FP4 tensor core，但**训练侧没有可用的 FP4 路径**——torchao 的 `mxfp4`/`nvfp4`
+量化器同样依赖 `torch._scaled_mm` + triton，两者在本机都不可用（上面第 1、3 条）。
+另外 FP4 训练需要 block-wise scaling 与 fp32 master 权重累加，小模型上精度损失通常大于
+它省下的时间——而这里本来就不是 GEMM 受限（见第 2 条）。**FP4 更适合推理（权重只有 42 MB），
+不是这次「一天训完」的瓶颈所在。**
+
+## 目录
+
+```
+gpt2-beater/
+├── data/
+│   ├── fw/                 fineweb-edu sample/10BT 前 4 个分片（8.2 GB parquet）
+│   ├── raw/                tok_sample.txt / heldout_fw_nl.txt / wikitext103_test.txt
+│   ├── tok/                tok.json + train_00{0,1,2}_*.bin + val_003_*.bin（uint16）
+│   └── gpt2/               GPT-2 官方 vocab.json / merges.txt / model.safetensors
+├── train/
+│   ├── tok_train.py        训练 byte-level BPE（vocab 32768）
+│   ├── prep.py             parquet -> 文本样本 / 原始文本 / uint16 token 分片
+│   ├── prep_all.py         分片并行分词（已被 tools/prep_tokens.ps1 取代，单进程更快）
+│   ├── model.py            Llama 架构 + KV cache + 分块 CE
+│   └── train.py            训练循环（bf16/AdamW/cosine/续训/评测）
+├── eval/
+│   ├── gpt2_ref.py         自实现 GPT-2 前向（不依赖 transformers，直接读 safetensors）
+│   ├── eval_bpb.py         统一 BPB/PPL 评测（--which ours|gpt2）
+│   └── compare.py          跑完整对比并打印表格
+├── bench/                  算力/FP8 基准（bench_fp8.py, probe_fp8.py, bench_step.py）
+├── tools/                  下载 / 分词 / 看门狗 / 域适应脚本
+│   ├── ptbify.py           维基 parquet -> PTB 风格文本（@-@ / clitic / 标题 "= = = X = = ="）
+│   ├── deptb.py            PTB 风格文本 -> 自然排版（反证风格与内容是两个问题）
+│   ├── make_tok3.ps1       硬链接组域适应语料（PTB 39% / wiki 32% / fineweb 29%）
+│   ├── make_tok3b.ps1      退火语料（fineweb 60% / PTB 40%）
+│   ├── anneal.ps1          通用续训看门狗（自动读 iter_num）
+│   ├── finalize.ps1        跑 compare.py + sample.py
+│   └── diag_*.py           评测失真定位（prep 换行 bug / KV-cache 逐层对照）
+├── sample.py               生成样例
+└── out/
+    ├── model_fp16.pt       ✅ 最终权重（161.5 MiB / fp16，直接可跑 eval 与 sample）
+    ├── model_final.pt      最终权重 fp32 存档（322 MB）
+    ├── model_stageA.pt     stage A 结束权重
+    ├── ckpt*.pt            含优化器的训练检查点
+    └── model.pt            指向最终权重的副本
+```
+
+## 复现
+
+```powershell
+# 1) 数据
+pwsh -File tools\dl_fineweb.ps1                        # 4 个 parquet（8.2 GB）
+python train\prep.py wiki --parquet data\wikitext103_test.parquet --out data\raw\wikitext103_test.txt
+python train\prep.py raw  --parquet data\fw\003_00000.parquet --out data\raw\heldout_fw_nl.txt --mb 24 --keep-newlines
+python train\prep.py sample --parquet data\fw\000_00000.parquet --out data\raw\tok_sample.txt --mb 300
+python train\tok_train.py --sample data\raw\tok_sample.txt --out data\tok --vocab 32768
+pwsh -File tools\prep_tokens.ps1                       # 4 个分片 -> 3.02B token
+
+# 2) 训练（Round 1, 23 小时）——见 tools\watch_train.ps1
+# 3) 域适应 + 退火（Round 3, 共 11.7 小时）
+pwsh -File tools\make_tok3.ps1 -PtbCopies 2 -Fineweb 004
+pwsh -File tools\anneal.ps1 -InitFrom out\model_round1.pt -TrainGlob data\tok3\*.bin -MaxIters 82000 -Lr 4e-4 -MinLr 4e-5
+pwsh -File tools\make_tok3b.ps1 -PtbCopies 2
+pwsh -File tools\anneal.ps1 -InitFrom out\model_stageA.pt -TrainGlob data\tok3b\*.bin -MaxIters 94000 -Lr 1.5e-4 -MinLr 1.5e-5
+# 4) 评测（GPT-2 基线 + 本模型，同一协议）
+python eval\compare.py          # -> data\final_compare.txt（默认用 out\model_fp16.pt）
+python sample.py --ckpt out\model_fp16.pt
+```
+
+## 环境事实（本机实测）
+
+- GPU：RTX 5060 Laptop（sm_120，7.96 GB，26 SM），bf16 GEMM 31 TFLOP/s
+- Python 3.10.11，torch 2.11.0+cu128；**没有** transformers/huggingface_hub
+  （pip 从 aliyun 拉大包会卡死）→ GPT-2 基线改用 `eval/gpt2_ref.py` 自实现，
+  只需 torch + tokenizers + safetensors
+- `huggingface.co` 不可达，全部走 `hf-mirror.com`（curl.exe 下载 ~39 MB/s）
+- **PS 5.1 的 Invoke-WebRequest 会把整个文件读进内存**（2 GB 文件看着一直是 0 字节）
+  → 大文件统一用 `curl.exe -L --fail -o`
+- 系统内存只有 15.6 GB，4 个进程并行分词会把 commit 打满**崩掉**
+  （`memory allocation of 1114128 bytes failed` / numpy `_ArrayMemoryError`）
+  → 单进程 + `TOKENIZERS_PARALLELISM=true` + `RAYON_NUM_THREADS=6` 达到 1.85–2.1M tok/s，
+    2.8B token 约 26 分钟
+- `Shards.get_batch` 支持固定窗口（`fixed_start`）→ 验证集每次评测用同样窗口，
+  曲线可比

@@ -1,0 +1,20 @@
+======================================================================
+PROMPT: The Roman Empire was one of the largest and most influential civilizations in
+OURS  : The Roman Empire was one of the largest and most influential civilizations in history. The history of Ancient Rome is often confused with that of the Greeks and Romans, the Roman Empire was a multi-ethnic and highly competitive, multi-racial, empire with a huge population of over 100,000.
+The first Roman emperor was Constantine the Great (d. 821 B.C.), with the name Constantine VII. He was a Christian, and was also a member
+======================================================================
+PROMPT: Photosynthesis is the process by which green plants
+OURS  : Photosynthesis is the process by which green plants transform sunlight directly into carbon dioxide by converting it to oxygen.
+The solar photosynthetic rate is related to the rate of photosynthesis. During the first year, the amount of carbon dioxide in the atmosphere, at the rate of photosynthesis, is highest in the atmosphere, but decreases to lowest in the oceans and land. The rate of carbon dioxide production and breakdown is therefore a function of the concentration of this
+======================================================================
+PROMPT: def fibonacci(n):
+    
+OURS  : def fibonacci(n):
+                                                                       
+ 
+
+Clinical uses for fibonacci
+======================================================================
+PROMPT: In 1969, the Apollo 11 mission successfully landed
+OURS  : In 1969, the Apollo 11 mission successfully landed on the International Space Station (ISS). The crew’s mission was originally scheduled to begin with the reusable “bomb” that would be used to destroy the ISS, but during two spacewalks (one on April 13, 1969 and another on April 9, 1969), the crew was forced to wait for one more mission before it began.
+In the 1970s, the crew started to develop a

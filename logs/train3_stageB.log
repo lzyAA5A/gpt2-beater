@@ -1,0 +1,676 @@
+[train] params=84,641,920 non_emb=63,670,400
+[train] train tokens=2.523B shards=14 val tokens=0.754B
+[train] seq=1024 micro=4 accum=8 tokens/iter=32768
+[train] resumed from F:\1231\gpt2-beater\out\model_stageA.pt at iter 82000 best_val 3.1335
+[train] iter 82020/94000 loss 3.1162 smooth 3.0518 lr 1.49e-04 24.8k tok/s elapsed 0.4m eta 4.4h
+[train] iter 82040/94000 loss 2.9314 smooth 3.0313 lr 1.49e-04 25.0k tok/s elapsed 0.9m eta 4.3h
+[train] iter 82060/94000 loss 3.0369 smooth 3.0483 lr 1.49e-04 25.1k tok/s elapsed 1.3m eta 4.3h
+[train] iter 82080/94000 loss 3.1773 smooth 3.0535 lr 1.49e-04 25.0k tok/s elapsed 1.8m eta 4.3h
+[train] iter 82100/94000 loss 2.9544 smooth 3.0775 lr 1.49e-04 24.9k tok/s elapsed 2.2m eta 4.4h
+[train] iter 82120/94000 loss 2.9540 smooth 3.0678 lr 1.49e-04 24.9k tok/s elapsed 2.6m eta 4.3h
+[train] iter 82140/94000 loss 3.1324 smooth 3.0553 lr 1.50e-04 25.0k tok/s elapsed 3.1m eta 4.3h
+[train] iter 82160/94000 loss 3.0315 smooth 3.0600 lr 1.50e-04 25.0k tok/s elapsed 3.5m eta 4.3h
+[train] iter 82180/94000 loss 2.9744 smooth 3.0729 lr 1.50e-04 24.9k tok/s elapsed 3.9m eta 4.3h
+[train] iter 82200/94000 loss 3.2125 smooth 3.0710 lr 1.50e-04 25.0k tok/s elapsed 4.4m eta 4.3h
+[train] iter 82220/94000 loss 2.9642 smooth 3.0791 lr 1.50e-04 25.0k tok/s elapsed 4.8m eta 4.3h
+[train] iter 82240/94000 loss 2.9872 smooth 3.0251 lr 1.50e-04 25.0k tok/s elapsed 5.2m eta 4.3h
+[train] eval iter 82250 val_loss 3.1900 ppl 24.29
+[train] iter 82260/94000 loss 3.1241 smooth 3.0766 lr 1.50e-04 23.7k tok/s elapsed 5.7m eta 4.5h
+[train] iter 82280/94000 loss 3.1045 smooth 3.0751 lr 1.50e-04 25.0k tok/s elapsed 6.1m eta 4.3h
+[train] iter 82300/94000 loss 3.1651 smooth 3.0817 lr 1.50e-04 25.0k tok/s elapsed 6.6m eta 4.3h
+[train] iter 82320/94000 loss 3.1088 smooth 3.1129 lr 1.50e-04 25.0k tok/s elapsed 7.0m eta 4.3h
+[train] iter 82340/94000 loss 3.0459 smooth 3.0555 lr 1.50e-04 25.0k tok/s elapsed 7.5m eta 4.3h
+[train] iter 82360/94000 loss 3.2231 smooth 3.0261 lr 1.50e-04 24.9k tok/s elapsed 7.9m eta 4.2h
+[train] iter 82380/94000 loss 2.9502 smooth 3.0527 lr 1.50e-04 25.0k tok/s elapsed 8.3m eta 4.2h
+[train] iter 82400/94000 loss 3.1462 smooth 3.0620 lr 1.50e-04 25.0k tok/s elapsed 8.8m eta 4.2h
+[train] iter 82420/94000 loss 2.8371 smooth 3.0435 lr 1.50e-04 25.0k tok/s elapsed 9.2m eta 4.2h
+[train] iter 82440/94000 loss 2.8625 smooth 3.0470 lr 1.50e-04 25.0k tok/s elapsed 9.6m eta 4.2h
+[train] iter 82460/94000 loss 3.0146 smooth 3.0358 lr 1.50e-04 25.0k tok/s elapsed 10.1m eta 4.2h
+[train] iter 82480/94000 loss 3.1692 smooth 3.0705 lr 1.50e-04 25.0k tok/s elapsed 10.5m eta 4.2h
+[train] iter 82500/94000 loss 3.2446 smooth 3.0670 lr 1.50e-04 24.9k tok/s elapsed 11.0m eta 4.2h
+[train] eval iter 82500 val_loss 3.1920 ppl 24.34
+[train] iter 82520/94000 loss 3.0470 smooth 3.0733 lr 1.50e-04 23.7k tok/s elapsed 11.4m eta 4.4h
+[train] iter 82540/94000 loss 3.1215 smooth 3.0619 lr 1.50e-04 25.0k tok/s elapsed 11.9m eta 4.2h
+[train] iter 82560/94000 loss 3.1739 smooth 3.0682 lr 1.50e-04 25.0k tok/s elapsed 12.3m eta 4.2h
+[train] iter 82580/94000 loss 3.1487 smooth 3.1024 lr 1.50e-04 25.0k tok/s elapsed 12.7m eta 4.2h
+[train] iter 82600/94000 loss 3.0446 smooth 3.0741 lr 1.50e-04 25.0k tok/s elapsed 13.2m eta 4.1h
+[train] iter 82620/94000 loss 3.1135 smooth 3.0924 lr 1.50e-04 25.0k tok/s elapsed 13.6m eta 4.1h
+[train] iter 82640/94000 loss 3.0944 smooth 3.0429 lr 1.50e-04 25.0k tok/s elapsed 14.0m eta 4.1h
+[train] iter 82660/94000 loss 3.0708 smooth 3.0527 lr 1.50e-04 25.0k tok/s elapsed 14.5m eta 4.1h
+[train] iter 82680/94000 loss 3.2056 smooth 3.0484 lr 1.50e-04 25.0k tok/s elapsed 14.9m eta 4.1h
+[train] iter 82700/94000 loss 3.1267 smooth 3.0146 lr 1.50e-04 25.0k tok/s elapsed 15.3m eta 4.1h
+[train] iter 82720/94000 loss 3.0337 smooth 3.0623 lr 1.50e-04 25.0k tok/s elapsed 15.8m eta 4.1h
+[train] iter 82740/94000 loss 3.1390 smooth 3.0699 lr 1.50e-04 25.0k tok/s elapsed 16.2m eta 4.1h
+[train] eval iter 82750 val_loss 3.1840 ppl 24.14
+[train] iter 82760/94000 loss 3.2407 smooth 3.0974 lr 1.50e-04 23.7k tok/s elapsed 16.7m eta 4.3h
+[train] iter 82780/94000 loss 3.0292 smooth 3.0684 lr 1.50e-04 25.0k tok/s elapsed 17.1m eta 4.1h
+[train] iter 82800/94000 loss 2.9295 smooth 3.0426 lr 1.50e-04 25.0k tok/s elapsed 17.6m eta 4.1h
+[train] iter 82820/94000 loss 3.1350 smooth 3.0680 lr 1.50e-04 25.0k tok/s elapsed 18.0m eta 4.1h
+[train] iter 82840/94000 loss 3.1499 smooth 3.1172 lr 1.50e-04 25.0k tok/s elapsed 18.4m eta 4.1h
+[train] iter 82860/94000 loss 3.1085 smooth 3.0448 lr 1.49e-04 25.0k tok/s elapsed 18.9m eta 4.1h
+[train] iter 82880/94000 loss 2.9624 smooth 3.0607 lr 1.49e-04 25.0k tok/s elapsed 19.3m eta 4.1h
+[train] iter 82900/94000 loss 2.9966 smooth 3.0302 lr 1.49e-04 25.0k tok/s elapsed 19.7m eta 4.0h
+[train] iter 82920/94000 loss 3.0464 smooth 3.0608 lr 1.49e-04 25.0k tok/s elapsed 20.2m eta 4.0h
+[train] iter 82940/94000 loss 3.0742 smooth 3.0492 lr 1.49e-04 25.0k tok/s elapsed 20.6m eta 4.0h
+[train] iter 82960/94000 loss 3.2701 smooth 3.0749 lr 1.49e-04 25.0k tok/s elapsed 21.1m eta 4.0h
+[train] iter 82980/94000 loss 3.1589 smooth 3.0583 lr 1.49e-04 25.0k tok/s elapsed 21.5m eta 4.0h
+[train] iter 83000/94000 loss 3.1907 smooth 3.0621 lr 1.49e-04 25.0k tok/s elapsed 21.9m eta 4.0h
+[train] eval iter 83000 val_loss 3.1855 ppl 24.18
+[train] iter 83020/94000 loss 2.9358 smooth 3.0561 lr 1.49e-04 23.8k tok/s elapsed 22.4m eta 4.2h
+[train] iter 83040/94000 loss 3.0482 smooth 3.0658 lr 1.49e-04 24.9k tok/s elapsed 22.8m eta 4.0h
+[train] iter 83060/94000 loss 3.1110 smooth 3.0746 lr 1.49e-04 25.0k tok/s elapsed 23.3m eta 4.0h
+[train] iter 83080/94000 loss 3.0815 smooth 3.0628 lr 1.49e-04 25.0k tok/s elapsed 23.7m eta 4.0h
+[train] iter 83100/94000 loss 3.1201 smooth 3.0724 lr 1.49e-04 25.1k tok/s elapsed 24.1m eta 4.0h
+[train] iter 83120/94000 loss 3.2728 smooth 3.0983 lr 1.49e-04 24.8k tok/s elapsed 24.6m eta 4.0h
+[train] iter 83140/94000 loss 3.1612 smooth 3.0936 lr 1.49e-04 25.0k tok/s elapsed 25.0m eta 3.9h
+[train] iter 83160/94000 loss 2.9806 smooth 3.0437 lr 1.49e-04 25.1k tok/s elapsed 25.4m eta 3.9h
+[train] iter 83180/94000 loss 3.0935 smooth 3.0985 lr 1.49e-04 25.0k tok/s elapsed 25.9m eta 3.9h
+[train] iter 83200/94000 loss 3.0523 smooth 3.0980 lr 1.48e-04 25.1k tok/s elapsed 26.3m eta 3.9h
+[train] iter 83220/94000 loss 3.2245 smooth 3.0453 lr 1.48e-04 25.0k tok/s elapsed 26.8m eta 3.9h
+[train] iter 83240/94000 loss 3.0324 smooth 3.0628 lr 1.48e-04 24.9k tok/s elapsed 27.2m eta 3.9h
+[train] eval iter 83250 val_loss 3.1880 ppl 24.24
+[train] iter 83260/94000 loss 3.0340 smooth 3.0304 lr 1.48e-04 23.8k tok/s elapsed 27.6m eta 4.1h
+[train] iter 83280/94000 loss 3.0159 smooth 3.0397 lr 1.48e-04 25.0k tok/s elapsed 28.1m eta 3.9h
+[train] iter 83300/94000 loss 3.0913 smooth 3.0448 lr 1.48e-04 25.1k tok/s elapsed 28.5m eta 3.9h
+[train] iter 83320/94000 loss 2.8702 smooth 3.0366 lr 1.48e-04 25.0k tok/s elapsed 29.0m eta 3.9h
+[train] iter 83340/94000 loss 3.1291 smooth 3.0245 lr 1.48e-04 25.1k tok/s elapsed 29.4m eta 3.9h
+[train] iter 83360/94000 loss 3.1214 smooth 3.0544 lr 1.48e-04 25.1k tok/s elapsed 29.8m eta 3.9h
+[train] iter 83380/94000 loss 3.1017 smooth 3.0227 lr 1.48e-04 25.1k tok/s elapsed 30.3m eta 3.9h
+[train] iter 83400/94000 loss 3.1488 smooth 3.0728 lr 1.48e-04 25.1k tok/s elapsed 30.7m eta 3.8h
+[train] iter 83420/94000 loss 3.1204 smooth 3.0777 lr 1.47e-04 25.1k tok/s elapsed 31.1m eta 3.8h
+[train] iter 83440/94000 loss 3.2189 smooth 3.0815 lr 1.47e-04 25.1k tok/s elapsed 31.6m eta 3.8h
+[train] iter 83460/94000 loss 3.0565 smooth 3.0825 lr 1.47e-04 25.1k tok/s elapsed 32.0m eta 3.8h
+[train] iter 83480/94000 loss 3.1998 smooth 3.0774 lr 1.47e-04 25.1k tok/s elapsed 32.4m eta 3.8h
+[train] iter 83500/94000 loss 3.0202 smooth 3.0628 lr 1.47e-04 25.0k tok/s elapsed 32.9m eta 3.8h
+[train] eval iter 83500 val_loss 3.1849 ppl 24.17
+[train] iter 83520/94000 loss 2.9907 smooth 3.0828 lr 1.47e-04 23.9k tok/s elapsed 33.3m eta 4.0h
+[train] iter 83540/94000 loss 3.0387 smooth 3.0700 lr 1.47e-04 25.0k tok/s elapsed 33.8m eta 3.8h
+[train] iter 83560/94000 loss 2.9894 smooth 3.0581 lr 1.47e-04 24.9k tok/s elapsed 34.2m eta 3.8h
+[train] iter 83580/94000 loss 2.9258 smooth 3.0206 lr 1.47e-04 24.9k tok/s elapsed 34.7m eta 3.8h
+[train] iter 83600/94000 loss 2.9383 smooth 3.0539 lr 1.46e-04 24.8k tok/s elapsed 35.1m eta 3.8h
+[train] iter 83620/94000 loss 3.1548 smooth 3.0713 lr 1.46e-04 24.9k tok/s elapsed 35.5m eta 3.8h
+[train] iter 83640/94000 loss 3.1073 smooth 3.0692 lr 1.46e-04 24.9k tok/s elapsed 36.0m eta 3.8h
+[train] iter 83660/94000 loss 3.0773 smooth 3.0410 lr 1.46e-04 24.9k tok/s elapsed 36.4m eta 3.8h
+[train] iter 83680/94000 loss 3.1581 smooth 3.0849 lr 1.46e-04 24.9k tok/s elapsed 36.8m eta 3.8h
+[train] iter 83700/94000 loss 3.0917 smooth 3.0599 lr 1.46e-04 24.8k tok/s elapsed 37.3m eta 3.8h
+[train] iter 83720/94000 loss 3.0488 smooth 3.0587 lr 1.46e-04 24.9k tok/s elapsed 37.7m eta 3.8h
+[train] iter 83740/94000 loss 3.1125 smooth 3.0891 lr 1.46e-04 24.9k tok/s elapsed 38.2m eta 3.8h
+[train] eval iter 83750 val_loss 3.1792 ppl 24.03
+[train] iter 83760/94000 loss 3.0696 smooth 3.0675 lr 1.45e-04 23.7k tok/s elapsed 38.6m eta 3.9h
+[train] iter 83780/94000 loss 2.9726 smooth 3.0660 lr 1.45e-04 25.0k tok/s elapsed 39.1m eta 3.7h
+[train] iter 83800/94000 loss 2.9988 smooth 3.0466 lr 1.45e-04 25.0k tok/s elapsed 39.5m eta 3.7h
+[train] iter 83820/94000 loss 2.9757 smooth 3.0691 lr 1.45e-04 24.9k tok/s elapsed 39.9m eta 3.7h
+[train] iter 83840/94000 loss 3.0112 smooth 3.0741 lr 1.45e-04 24.9k tok/s elapsed 40.4m eta 3.7h
+[train] iter 83860/94000 loss 3.0426 smooth 3.0842 lr 1.45e-04 24.9k tok/s elapsed 40.8m eta 3.7h
+[train] iter 83880/94000 loss 3.0320 smooth 3.0689 lr 1.45e-04 24.9k tok/s elapsed 41.3m eta 3.7h
+[train] iter 83900/94000 loss 2.8663 smooth 3.0739 lr 1.45e-04 24.9k tok/s elapsed 41.7m eta 3.7h
+[train] iter 83920/94000 loss 3.2161 smooth 3.0861 lr 1.44e-04 24.8k tok/s elapsed 42.1m eta 3.7h
+[train] iter 83940/94000 loss 3.0812 smooth 3.0640 lr 1.44e-04 24.9k tok/s elapsed 42.6m eta 3.7h
+[train] iter 83960/94000 loss 3.0152 smooth 3.0492 lr 1.44e-04 24.9k tok/s elapsed 43.0m eta 3.7h
+[train] iter 83980/94000 loss 2.8573 smooth 3.0158 lr 1.44e-04 24.9k tok/s elapsed 43.4m eta 3.7h
+[train] iter 84000/94000 loss 2.9235 smooth 3.0504 lr 1.44e-04 24.9k tok/s elapsed 43.9m eta 3.7h
+[train] eval iter 84000 val_loss 3.1770 ppl 23.98
+[train] iter 84020/94000 loss 3.0606 smooth 3.0529 lr 1.44e-04 23.7k tok/s elapsed 44.3m eta 3.8h
+[train] iter 84040/94000 loss 3.2419 smooth 3.1007 lr 1.43e-04 24.9k tok/s elapsed 44.8m eta 3.6h
+[train] iter 84060/94000 loss 3.1151 smooth 3.0606 lr 1.43e-04 24.7k tok/s elapsed 45.2m eta 3.7h
+[train] iter 84080/94000 loss 3.1075 smooth 3.0930 lr 1.43e-04 24.8k tok/s elapsed 45.7m eta 3.6h
+[train] iter 84100/94000 loss 2.9452 smooth 3.0550 lr 1.43e-04 24.8k tok/s elapsed 46.1m eta 3.6h
+[train] iter 84120/94000 loss 3.0373 smooth 3.0461 lr 1.43e-04 24.9k tok/s elapsed 46.5m eta 3.6h
+[train] iter 84140/94000 loss 2.9538 smooth 3.0877 lr 1.43e-04 24.9k tok/s elapsed 47.0m eta 3.6h
+[train] iter 84160/94000 loss 3.1048 smooth 3.0356 lr 1.42e-04 24.9k tok/s elapsed 47.4m eta 3.6h
+[train] iter 84180/94000 loss 3.1275 smooth 3.0715 lr 1.42e-04 24.8k tok/s elapsed 47.9m eta 3.6h
+[train] iter 84200/94000 loss 3.2060 smooth 3.1078 lr 1.42e-04 24.9k tok/s elapsed 48.3m eta 3.6h
+[train] iter 84220/94000 loss 3.1524 smooth 3.0512 lr 1.42e-04 24.9k tok/s elapsed 48.7m eta 3.6h
+[train] iter 84240/94000 loss 3.1035 smooth 3.0399 lr 1.42e-04 25.0k tok/s elapsed 49.2m eta 3.6h
+[train] eval iter 84250 val_loss 3.1677 ppl 23.75
+[train] iter 84260/94000 loss 3.2557 smooth 3.0632 lr 1.42e-04 23.6k tok/s elapsed 49.6m eta 3.7h
+[train] iter 84280/94000 loss 3.2140 smooth 3.0826 lr 1.41e-04 24.9k tok/s elapsed 50.1m eta 3.6h
+[train] iter 84300/94000 loss 3.0987 smooth 3.1075 lr 1.41e-04 24.9k tok/s elapsed 50.5m eta 3.5h
+[train] iter 84320/94000 loss 3.1971 smooth 3.0518 lr 1.41e-04 24.9k tok/s elapsed 51.0m eta 3.5h
+[train] iter 84340/94000 loss 3.0790 smooth 3.0518 lr 1.41e-04 24.9k tok/s elapsed 51.4m eta 3.5h
+[train] iter 84360/94000 loss 3.1699 smooth 3.0487 lr 1.41e-04 24.8k tok/s elapsed 51.8m eta 3.5h
+[train] iter 84380/94000 loss 2.7622 smooth 3.0257 lr 1.41e-04 24.9k tok/s elapsed 52.3m eta 3.5h
+[train] iter 84400/94000 loss 3.1724 smooth 3.0666 lr 1.40e-04 24.9k tok/s elapsed 52.7m eta 3.5h
+[train] iter 84420/94000 loss 3.0417 smooth 3.0470 lr 1.40e-04 24.9k tok/s elapsed 53.1m eta 3.5h
+[train] iter 84440/94000 loss 3.1006 smooth 3.0541 lr 1.40e-04 24.8k tok/s elapsed 53.6m eta 3.5h
+[train] iter 84460/94000 loss 3.1423 smooth 3.0730 lr 1.40e-04 24.8k tok/s elapsed 54.0m eta 3.5h
+[train] iter 84480/94000 loss 3.0259 smooth 3.0458 lr 1.40e-04 24.9k tok/s elapsed 54.5m eta 3.5h
+[train] iter 84500/94000 loss 3.0744 smooth 3.0223 lr 1.39e-04 25.0k tok/s elapsed 54.9m eta 3.5h
+[train] eval iter 84500 val_loss 3.1690 ppl 23.78
+[train] iter 84520/94000 loss 3.1528 smooth 3.0587 lr 1.39e-04 23.7k tok/s elapsed 55.4m eta 3.6h
+[train] iter 84540/94000 loss 3.0924 smooth 3.0217 lr 1.39e-04 24.9k tok/s elapsed 55.8m eta 3.5h
+[train] iter 84560/94000 loss 3.0009 smooth 3.0835 lr 1.39e-04 24.9k tok/s elapsed 56.2m eta 3.4h
+[train] iter 84580/94000 loss 2.9861 smooth 3.0389 lr 1.39e-04 24.9k tok/s elapsed 56.7m eta 3.4h
+[train] iter 84600/94000 loss 3.0278 smooth 3.0441 lr 1.38e-04 24.9k tok/s elapsed 57.1m eta 3.4h
+[train] iter 84620/94000 loss 2.9707 smooth 3.0469 lr 1.38e-04 24.9k tok/s elapsed 57.6m eta 3.4h
+[train] iter 84640/94000 loss 3.1967 smooth 3.0938 lr 1.38e-04 24.8k tok/s elapsed 58.0m eta 3.4h
+[train] iter 84660/94000 loss 2.9329 smooth 3.0377 lr 1.38e-04 24.9k tok/s elapsed 58.4m eta 3.4h
+[train] iter 84680/94000 loss 3.0911 smooth 3.0234 lr 1.38e-04 24.9k tok/s elapsed 58.9m eta 3.4h
+[train] iter 84700/94000 loss 3.1569 smooth 3.0544 lr 1.37e-04 24.9k tok/s elapsed 59.3m eta 3.4h
+[train] iter 84720/94000 loss 2.9903 smooth 3.0283 lr 1.37e-04 24.9k tok/s elapsed 59.7m eta 3.4h
+[train] iter 84740/94000 loss 3.0510 smooth 3.0426 lr 1.37e-04 24.9k tok/s elapsed 60.2m eta 3.4h
+[train] eval iter 84750 val_loss 3.1668 ppl 23.73
+[train] iter 84760/94000 loss 2.9839 smooth 3.0534 lr 1.37e-04 23.7k tok/s elapsed 60.6m eta 3.5h
+[train] iter 84780/94000 loss 3.0889 smooth 3.0345 lr 1.36e-04 24.9k tok/s elapsed 61.1m eta 3.4h
+[train] iter 84800/94000 loss 3.3186 smooth 3.0519 lr 1.36e-04 24.9k tok/s elapsed 61.5m eta 3.4h
+[train] iter 84820/94000 loss 2.9901 smooth 3.0371 lr 1.36e-04 24.9k tok/s elapsed 62.0m eta 3.4h
+[train] iter 84840/94000 loss 2.9781 smooth 3.0895 lr 1.36e-04 24.9k tok/s elapsed 62.4m eta 3.4h
+[train] iter 84860/94000 loss 3.0877 smooth 3.0578 lr 1.36e-04 24.9k tok/s elapsed 62.8m eta 3.3h
+[train] iter 84880/94000 loss 3.1119 smooth 3.0512 lr 1.35e-04 24.8k tok/s elapsed 63.3m eta 3.4h
+[train] iter 84900/94000 loss 3.0816 smooth 3.0453 lr 1.35e-04 24.8k tok/s elapsed 63.7m eta 3.3h
+[train] iter 84920/94000 loss 2.9738 smooth 3.0693 lr 1.35e-04 24.8k tok/s elapsed 64.2m eta 3.3h
+[train] iter 84940/94000 loss 3.0228 smooth 3.0232 lr 1.35e-04 24.9k tok/s elapsed 64.6m eta 3.3h
+[train] iter 84960/94000 loss 2.7467 smooth 3.0365 lr 1.34e-04 24.9k tok/s elapsed 65.0m eta 3.3h
+[train] iter 84980/94000 loss 2.9629 smooth 3.0185 lr 1.34e-04 24.9k tok/s elapsed 65.5m eta 3.3h
+[train] iter 85000/94000 loss 3.2297 smooth 3.0726 lr 1.34e-04 24.7k tok/s elapsed 65.9m eta 3.3h
+[train] eval iter 85000 val_loss 3.1622 ppl 23.62
+[train] iter 85020/94000 loss 2.9950 smooth 3.0588 lr 1.34e-04 23.7k tok/s elapsed 66.4m eta 3.4h
+[train] iter 85040/94000 loss 2.8537 smooth 3.0214 lr 1.33e-04 24.9k tok/s elapsed 66.8m eta 3.3h
+[train] iter 85060/94000 loss 3.2287 smooth 3.1028 lr 1.33e-04 24.9k tok/s elapsed 67.3m eta 3.3h
+[train] iter 85080/94000 loss 2.9702 smooth 3.0728 lr 1.33e-04 24.9k tok/s elapsed 67.7m eta 3.3h
+[train] iter 85100/94000 loss 2.9512 smooth 3.0553 lr 1.33e-04 24.9k tok/s elapsed 68.1m eta 3.3h
+[train] iter 85120/94000 loss 3.1686 smooth 3.0887 lr 1.33e-04 24.7k tok/s elapsed 68.6m eta 3.3h
+[train] iter 85140/94000 loss 2.9615 smooth 3.0254 lr 1.32e-04 24.9k tok/s elapsed 69.0m eta 3.2h
+[train] iter 85160/94000 loss 3.0894 smooth 3.0701 lr 1.32e-04 24.8k tok/s elapsed 69.5m eta 3.2h
+[train] iter 85180/94000 loss 3.0231 smooth 3.0386 lr 1.32e-04 24.7k tok/s elapsed 69.9m eta 3.2h
+[train] iter 85200/94000 loss 2.7990 smooth 3.0055 lr 1.32e-04 24.9k tok/s elapsed 70.3m eta 3.2h
+[train] iter 85220/94000 loss 3.0132 smooth 3.0597 lr 1.31e-04 24.8k tok/s elapsed 70.8m eta 3.2h
+[train] iter 85240/94000 loss 3.1900 smooth 3.0780 lr 1.31e-04 24.9k tok/s elapsed 71.2m eta 3.2h
+[train] eval iter 85250 val_loss 3.1672 ppl 23.74
+[train] iter 85260/94000 loss 3.0377 smooth 3.0567 lr 1.31e-04 23.6k tok/s elapsed 71.7m eta 3.4h
+[train] iter 85280/94000 loss 3.0417 smooth 3.0567 lr 1.31e-04 24.8k tok/s elapsed 72.1m eta 3.2h
+[train] iter 85300/94000 loss 3.1240 smooth 3.0666 lr 1.30e-04 24.9k tok/s elapsed 72.6m eta 3.2h
+[train] iter 85320/94000 loss 2.8610 smooth 3.0308 lr 1.30e-04 24.9k tok/s elapsed 73.0m eta 3.2h
+[train] iter 85340/94000 loss 3.1602 smooth 3.0197 lr 1.30e-04 24.9k tok/s elapsed 73.4m eta 3.2h
+[train] iter 85360/94000 loss 2.9840 smooth 3.0599 lr 1.29e-04 24.9k tok/s elapsed 73.9m eta 3.2h
+[train] iter 85380/94000 loss 3.1506 smooth 3.0658 lr 1.29e-04 24.9k tok/s elapsed 74.3m eta 3.1h
+[train] iter 85400/94000 loss 2.9094 smooth 3.0245 lr 1.29e-04 24.9k tok/s elapsed 74.8m eta 3.1h
+[train] iter 85420/94000 loss 3.0445 smooth 3.0509 lr 1.29e-04 24.9k tok/s elapsed 75.2m eta 3.1h
+[train] iter 85440/94000 loss 3.0513 smooth 2.9853 lr 1.28e-04 24.9k tok/s elapsed 75.6m eta 3.1h
+[train] iter 85460/94000 loss 3.0465 smooth 3.0099 lr 1.28e-04 24.9k tok/s elapsed 76.1m eta 3.1h
+[train] iter 85480/94000 loss 3.1685 smooth 3.0273 lr 1.28e-04 24.9k tok/s elapsed 76.5m eta 3.1h
+[train] iter 85500/94000 loss 3.0898 smooth 3.0113 lr 1.28e-04 24.9k tok/s elapsed 76.9m eta 3.1h
+[train] eval iter 85500 val_loss 3.1572 ppl 23.50
+[train] iter 85520/94000 loss 2.9980 smooth 3.0269 lr 1.27e-04 23.4k tok/s elapsed 77.4m eta 3.3h
+[train] iter 85540/94000 loss 2.8996 smooth 3.0619 lr 1.27e-04 24.8k tok/s elapsed 77.8m eta 3.1h
+[train] iter 85560/94000 loss 2.8781 smooth 2.9882 lr 1.27e-04 24.9k tok/s elapsed 78.3m eta 3.1h
+[train] iter 85580/94000 loss 2.9869 smooth 3.0048 lr 1.26e-04 24.9k tok/s elapsed 78.7m eta 3.1h
+[train] iter 85600/94000 loss 3.1298 smooth 3.0455 lr 1.26e-04 24.9k tok/s elapsed 79.2m eta 3.1h
+[train] iter 85620/94000 loss 3.0168 smooth 3.0346 lr 1.26e-04 24.9k tok/s elapsed 79.6m eta 3.1h
+[train] iter 85640/94000 loss 3.1583 smooth 3.0740 lr 1.26e-04 24.9k tok/s elapsed 80.0m eta 3.1h
+[train] iter 85660/94000 loss 3.0489 smooth 3.0537 lr 1.25e-04 24.9k tok/s elapsed 80.5m eta 3.0h
+[train] iter 85680/94000 loss 3.0728 smooth 3.0460 lr 1.25e-04 24.9k tok/s elapsed 80.9m eta 3.0h
+[train] iter 85700/94000 loss 3.0464 smooth 3.0450 lr 1.25e-04 25.0k tok/s elapsed 81.4m eta 3.0h
+[train] iter 85720/94000 loss 3.1833 smooth 3.0821 lr 1.25e-04 24.8k tok/s elapsed 81.8m eta 3.0h
+[train] iter 85740/94000 loss 3.0500 smooth 3.0566 lr 1.24e-04 24.9k tok/s elapsed 82.2m eta 3.0h
+[train] eval iter 85750 val_loss 3.1603 ppl 23.58
+[train] iter 85760/94000 loss 2.9660 smooth 3.0070 lr 1.24e-04 23.6k tok/s elapsed 82.7m eta 3.2h
+[train] iter 85780/94000 loss 3.0859 smooth 3.0501 lr 1.24e-04 24.9k tok/s elapsed 83.1m eta 3.0h
+[train] iter 85800/94000 loss 3.0525 smooth 3.0495 lr 1.23e-04 24.9k tok/s elapsed 83.6m eta 3.0h
+[train] iter 85820/94000 loss 3.0236 smooth 3.0863 lr 1.23e-04 24.9k tok/s elapsed 84.0m eta 3.0h
+[train] iter 85840/94000 loss 3.1604 smooth 3.0507 lr 1.23e-04 25.0k tok/s elapsed 84.4m eta 3.0h
+[train] iter 85860/94000 loss 3.0023 smooth 3.0604 lr 1.22e-04 24.9k tok/s elapsed 84.9m eta 3.0h
+[train] iter 85880/94000 loss 3.0243 smooth 3.0118 lr 1.22e-04 25.0k tok/s elapsed 85.3m eta 3.0h
+[train] iter 85900/94000 loss 3.1242 smooth 3.0279 lr 1.22e-04 25.0k tok/s elapsed 85.8m eta 3.0h
+[train] iter 85920/94000 loss 3.1709 smooth 3.0419 lr 1.22e-04 24.9k tok/s elapsed 86.2m eta 2.9h
+[train] iter 85940/94000 loss 3.0583 smooth 3.0518 lr 1.21e-04 24.9k tok/s elapsed 86.6m eta 2.9h
+[train] iter 85960/94000 loss 2.9437 smooth 3.0156 lr 1.21e-04 25.0k tok/s elapsed 87.1m eta 2.9h
+[train] iter 85980/94000 loss 2.9902 smooth 3.0490 lr 1.21e-04 24.9k tok/s elapsed 87.5m eta 2.9h
+[train] iter 86000/94000 loss 3.0799 smooth 3.0113 lr 1.20e-04 24.8k tok/s elapsed 88.0m eta 2.9h
+[train] eval iter 86000 val_loss 3.1570 ppl 23.50
+[train] iter 86020/94000 loss 2.9558 smooth 3.0085 lr 1.20e-04 23.6k tok/s elapsed 88.4m eta 3.1h
+[train] iter 86040/94000 loss 2.8909 smooth 3.0819 lr 1.20e-04 24.9k tok/s elapsed 88.9m eta 2.9h
+[train] iter 86060/94000 loss 2.9028 smooth 3.0214 lr 1.19e-04 25.0k tok/s elapsed 89.3m eta 2.9h
+[train] iter 86080/94000 loss 2.9741 smooth 3.0163 lr 1.19e-04 24.8k tok/s elapsed 89.7m eta 2.9h
+[train] iter 86100/94000 loss 2.9698 smooth 3.0373 lr 1.19e-04 24.9k tok/s elapsed 90.2m eta 2.9h
+[train] iter 86120/94000 loss 3.1115 smooth 3.0491 lr 1.19e-04 25.0k tok/s elapsed 90.6m eta 2.9h
+[train] iter 86140/94000 loss 3.1624 smooth 3.0558 lr 1.18e-04 25.0k tok/s elapsed 91.0m eta 2.9h
+[train] iter 86160/94000 loss 3.0703 smooth 3.0012 lr 1.18e-04 24.9k tok/s elapsed 91.5m eta 2.9h
+[train] iter 86180/94000 loss 3.1259 smooth 3.0603 lr 1.18e-04 24.9k tok/s elapsed 91.9m eta 2.9h
+[train] iter 86200/94000 loss 3.2019 smooth 3.0801 lr 1.17e-04 24.9k tok/s elapsed 92.4m eta 2.8h
+[train] iter 86220/94000 loss 2.9557 smooth 3.0091 lr 1.17e-04 24.9k tok/s elapsed 92.8m eta 2.8h
+[train] iter 86240/94000 loss 2.8909 smooth 3.0523 lr 1.17e-04 24.9k tok/s elapsed 93.2m eta 2.8h
+[train] eval iter 86250 val_loss 3.1573 ppl 23.51
+[train] iter 86260/94000 loss 3.0728 smooth 3.0109 lr 1.16e-04 23.4k tok/s elapsed 93.7m eta 3.0h
+[train] iter 86280/94000 loss 2.9013 smooth 3.0171 lr 1.16e-04 24.9k tok/s elapsed 94.1m eta 2.8h
+[train] iter 86300/94000 loss 2.8548 smooth 3.0180 lr 1.16e-04 25.0k tok/s elapsed 94.6m eta 2.8h
+[train] iter 86320/94000 loss 3.1099 smooth 3.0606 lr 1.15e-04 24.9k tok/s elapsed 95.0m eta 2.8h
+[train] iter 86340/94000 loss 2.9636 smooth 3.0256 lr 1.15e-04 24.9k tok/s elapsed 95.5m eta 2.8h
+[train] iter 86360/94000 loss 3.1310 smooth 3.0509 lr 1.15e-04 24.8k tok/s elapsed 95.9m eta 2.8h
+[train] iter 86380/94000 loss 3.0558 smooth 3.0194 lr 1.14e-04 25.0k tok/s elapsed 96.3m eta 2.8h
+[train] iter 86400/94000 loss 2.9694 smooth 3.0440 lr 1.14e-04 24.9k tok/s elapsed 96.8m eta 2.8h
+[train] iter 86420/94000 loss 3.0721 smooth 3.0521 lr 1.14e-04 24.9k tok/s elapsed 97.2m eta 2.8h
+[train] iter 86440/94000 loss 3.0859 smooth 3.0193 lr 1.13e-04 25.0k tok/s elapsed 97.6m eta 2.8h
+[train] iter 86460/94000 loss 3.0060 smooth 3.0215 lr 1.13e-04 24.9k tok/s elapsed 98.1m eta 2.8h
+[train] iter 86480/94000 loss 2.9793 smooth 3.0629 lr 1.13e-04 24.9k tok/s elapsed 98.5m eta 2.7h
+[train] iter 86500/94000 loss 3.0458 smooth 3.0229 lr 1.13e-04 24.9k tok/s elapsed 99.0m eta 2.7h
+[train] eval iter 86500 val_loss 3.1552 ppl 23.46
+[train] iter 86520/94000 loss 3.0103 smooth 3.0636 lr 1.12e-04 23.7k tok/s elapsed 99.4m eta 2.9h
+[train] iter 86540/94000 loss 3.0297 smooth 3.0247 lr 1.12e-04 23.5k tok/s elapsed 99.9m eta 2.9h
+[train] iter 86560/94000 loss 2.9982 smooth 3.0333 lr 1.12e-04 24.6k tok/s elapsed 100.3m eta 2.8h
+[train] iter 86580/94000 loss 2.9013 smooth 3.0039 lr 1.11e-04 24.4k tok/s elapsed 100.8m eta 2.8h
+[train] iter 86600/94000 loss 3.1020 smooth 3.0356 lr 1.11e-04 23.2k tok/s elapsed 101.3m eta 2.9h
+[train] iter 86620/94000 loss 2.8535 smooth 3.0070 lr 1.11e-04 22.2k tok/s elapsed 101.7m eta 3.0h
+[train] iter 86640/94000 loss 2.9473 smooth 3.0050 lr 1.10e-04 21.9k tok/s elapsed 102.2m eta 3.1h
+[train] iter 86660/94000 loss 3.1824 smooth 3.0125 lr 1.10e-04 21.8k tok/s elapsed 102.7m eta 3.1h
+[train] iter 86680/94000 loss 2.9570 smooth 3.0150 lr 1.10e-04 21.7k tok/s elapsed 103.2m eta 3.1h
+[train] iter 86700/94000 loss 2.9880 smooth 3.0510 lr 1.09e-04 21.4k tok/s elapsed 103.8m eta 3.1h
+[train] iter 86720/94000 loss 2.9321 smooth 3.0433 lr 1.09e-04 21.5k tok/s elapsed 104.3m eta 3.1h
+[train] iter 86740/94000 loss 3.1902 smooth 3.0738 lr 1.09e-04 21.8k tok/s elapsed 104.8m eta 3.0h
+[train] eval iter 86750 val_loss 3.1506 ppl 23.35
+[train] iter 86760/94000 loss 3.1100 smooth 3.0243 lr 1.08e-04 21.0k tok/s elapsed 105.3m eta 3.1h
+[train] iter 86780/94000 loss 3.0814 smooth 3.0518 lr 1.08e-04 22.2k tok/s elapsed 105.8m eta 3.0h
+[train] iter 86800/94000 loss 2.8061 smooth 2.9901 lr 1.08e-04 22.3k tok/s elapsed 106.3m eta 2.9h
+[train] iter 86820/94000 loss 3.1852 smooth 3.0325 lr 1.07e-04 22.1k tok/s elapsed 106.8m eta 3.0h
+[train] iter 86840/94000 loss 2.9457 smooth 2.9805 lr 1.07e-04 22.2k tok/s elapsed 107.3m eta 2.9h
+[train] iter 86860/94000 loss 3.1447 smooth 3.0274 lr 1.06e-04 22.2k tok/s elapsed 107.8m eta 2.9h
+[train] iter 86880/94000 loss 2.9213 smooth 2.9994 lr 1.06e-04 22.1k tok/s elapsed 108.2m eta 2.9h
+[train] iter 86900/94000 loss 3.0284 smooth 3.0279 lr 1.06e-04 22.1k tok/s elapsed 108.7m eta 2.9h
+[train] iter 86920/94000 loss 2.9409 smooth 3.0009 lr 1.05e-04 21.9k tok/s elapsed 109.2m eta 2.9h
+[train] iter 86940/94000 loss 2.8627 smooth 3.0406 lr 1.05e-04 21.8k tok/s elapsed 109.7m eta 2.9h
+[train] iter 86960/94000 loss 3.0485 smooth 3.0275 lr 1.05e-04 21.5k tok/s elapsed 110.2m eta 3.0h
+[train] iter 86980/94000 loss 3.0120 smooth 3.0436 lr 1.04e-04 21.2k tok/s elapsed 110.8m eta 3.0h
+[train] iter 87000/94000 loss 2.8698 smooth 3.0144 lr 1.04e-04 21.3k tok/s elapsed 111.3m eta 3.0h
+[train] eval iter 87000 val_loss 3.1495 ppl 23.32
+[train] iter 87020/94000 loss 2.9513 smooth 3.0215 lr 1.04e-04 20.2k tok/s elapsed 111.8m eta 3.1h
+[train] iter 87040/94000 loss 3.0417 smooth 3.0291 lr 1.03e-04 21.3k tok/s elapsed 112.3m eta 3.0h
+[train] iter 87060/94000 loss 3.0641 smooth 3.0114 lr 1.03e-04 17.7k tok/s elapsed 112.9m eta 3.6h
+[train] iter 87080/94000 loss 3.0274 smooth 2.9990 lr 1.03e-04 11.9k tok/s elapsed 113.9m eta 5.3h
+[train] iter 87100/94000 loss 3.0387 smooth 3.0537 lr 1.02e-04 19.6k tok/s elapsed 114.4m eta 3.2h
+[train] iter 87120/94000 loss 3.2252 smooth 3.0156 lr 1.02e-04 20.6k tok/s elapsed 114.9m eta 3.0h
+[train] iter 87140/94000 loss 3.1012 smooth 3.0458 lr 1.02e-04 20.5k tok/s elapsed 115.5m eta 3.0h
+[train] iter 87160/94000 loss 3.0910 smooth 3.0263 lr 1.01e-04 20.5k tok/s elapsed 116.0m eta 3.0h
+[train] iter 87180/94000 loss 3.1083 smooth 3.0377 lr 1.01e-04 20.2k tok/s elapsed 116.6m eta 3.1h
+[train] iter 87200/94000 loss 2.8954 smooth 3.0055 lr 1.01e-04 20.4k tok/s elapsed 117.1m eta 3.0h
+[train] iter 87220/94000 loss 3.0021 smooth 2.9956 lr 1.00e-04 20.1k tok/s elapsed 117.6m eta 3.1h
+[train] iter 87240/94000 loss 3.0718 smooth 3.0252 lr 9.99e-05 21.2k tok/s elapsed 118.1m eta 2.9h
+[train] eval iter 87250 val_loss 3.1423 ppl 23.16
+[train] iter 87260/94000 loss 3.1056 smooth 3.0579 lr 9.95e-05 20.1k tok/s elapsed 118.7m eta 3.1h
+[train] iter 87280/94000 loss 3.0412 smooth 3.0220 lr 9.92e-05 21.3k tok/s elapsed 119.2m eta 2.9h
+[train] iter 87300/94000 loss 3.1052 smooth 2.9985 lr 9.88e-05 21.2k tok/s elapsed 119.7m eta 2.9h
+[train] iter 87320/94000 loss 3.0975 smooth 3.0242 lr 9.85e-05 21.2k tok/s elapsed 120.2m eta 2.9h
+[train] iter 87340/94000 loss 3.0560 smooth 3.0699 lr 9.81e-05 20.9k tok/s elapsed 120.8m eta 2.9h
+[train] iter 87360/94000 loss 3.0185 smooth 3.0248 lr 9.77e-05 20.6k tok/s elapsed 121.3m eta 2.9h
+[train] iter 87380/94000 loss 3.1243 smooth 3.0192 lr 9.74e-05 20.7k tok/s elapsed 121.8m eta 2.9h
+[train] iter 87400/94000 loss 2.8165 smooth 3.0265 lr 9.70e-05 20.5k tok/s elapsed 122.3m eta 2.9h
+[train] iter 87420/94000 loss 3.0441 smooth 2.9908 lr 9.67e-05 20.9k tok/s elapsed 122.9m eta 2.9h
+[train] iter 87440/94000 loss 3.0476 smooth 3.0333 lr 9.63e-05 21.1k tok/s elapsed 123.4m eta 2.8h
+[train] iter 87460/94000 loss 2.9174 smooth 3.0289 lr 9.60e-05 21.1k tok/s elapsed 123.9m eta 2.8h
+[train] iter 87480/94000 loss 3.1233 smooth 2.9979 lr 9.56e-05 20.8k tok/s elapsed 124.4m eta 2.9h
+[train] iter 87500/94000 loss 3.1082 smooth 3.0563 lr 9.52e-05 20.8k tok/s elapsed 125.0m eta 2.8h
+[train] eval iter 87500 val_loss 3.1382 ppl 23.06
+[train] iter 87520/94000 loss 2.6970 smooth 2.9825 lr 9.49e-05 19.7k tok/s elapsed 125.5m eta 3.0h
+[train] iter 87540/94000 loss 2.9917 smooth 2.9777 lr 9.45e-05 20.7k tok/s elapsed 126.0m eta 2.8h
+[train] iter 87560/94000 loss 3.0433 smooth 2.9766 lr 9.42e-05 20.7k tok/s elapsed 126.6m eta 2.8h
+[train] iter 87580/94000 loss 3.0861 smooth 3.0351 lr 9.38e-05 20.6k tok/s elapsed 127.1m eta 2.8h
+[train] iter 87600/94000 loss 2.8505 smooth 3.0361 lr 9.34e-05 20.5k tok/s elapsed 127.6m eta 2.8h
+[train] iter 87620/94000 loss 3.0801 smooth 3.0436 lr 9.31e-05 20.3k tok/s elapsed 128.2m eta 2.9h
+[train] iter 87640/94000 loss 3.0206 smooth 3.0039 lr 9.27e-05 20.5k tok/s elapsed 128.7m eta 2.8h
+[train] iter 87660/94000 loss 2.9280 smooth 2.9907 lr 9.24e-05 20.4k tok/s elapsed 129.2m eta 2.8h
+[train] iter 87680/94000 loss 2.7631 smooth 3.0226 lr 9.20e-05 20.2k tok/s elapsed 129.8m eta 2.8h
+[train] iter 87700/94000 loss 2.9817 smooth 2.9987 lr 9.16e-05 20.0k tok/s elapsed 130.3m eta 2.9h
+[train] iter 87720/94000 loss 3.1081 smooth 3.0171 lr 9.13e-05 18.6k tok/s elapsed 130.9m eta 3.1h
+[train] iter 87740/94000 loss 2.9268 smooth 2.9787 lr 9.09e-05 10.7k tok/s elapsed 131.9m eta 5.3h
+[train] eval iter 87750 val_loss 3.1384 ppl 23.07
+[train] iter 87760/94000 loss 3.1598 smooth 3.0136 lr 9.05e-05 18.5k tok/s elapsed 132.5m eta 3.1h
+[train] iter 87780/94000 loss 2.9682 smooth 3.0352 lr 9.02e-05 20.5k tok/s elapsed 133.0m eta 2.8h
+[train] iter 87800/94000 loss 3.0104 smooth 2.9971 lr 8.98e-05 20.4k tok/s elapsed 133.6m eta 2.8h
+[train] iter 87820/94000 loss 2.8775 smooth 3.0002 lr 8.95e-05 20.8k tok/s elapsed 134.1m eta 2.7h
+[train] iter 87840/94000 loss 2.9098 smooth 2.9970 lr 8.91e-05 20.6k tok/s elapsed 134.6m eta 2.7h
+[train] iter 87860/94000 loss 2.8922 smooth 3.0018 lr 8.87e-05 20.8k tok/s elapsed 135.2m eta 2.7h
+[train] iter 87880/94000 loss 3.0680 smooth 3.0480 lr 8.84e-05 20.9k tok/s elapsed 135.7m eta 2.7h
+[train] iter 87900/94000 loss 3.0130 smooth 2.9779 lr 8.80e-05 20.8k tok/s elapsed 136.2m eta 2.7h
+[train] iter 87920/94000 loss 3.0943 smooth 3.0339 lr 8.76e-05 20.7k tok/s elapsed 136.7m eta 2.7h
+[train] iter 87940/94000 loss 2.9740 smooth 3.0222 lr 8.73e-05 20.8k tok/s elapsed 137.3m eta 2.6h
+[train] iter 87960/94000 loss 2.9357 smooth 3.0560 lr 8.69e-05 20.7k tok/s elapsed 137.8m eta 2.7h
+[train] iter 87980/94000 loss 3.0691 smooth 3.0404 lr 8.65e-05 20.8k tok/s elapsed 138.3m eta 2.6h
+[train] iter 88000/94000 loss 2.9736 smooth 3.0371 lr 8.62e-05 20.5k tok/s elapsed 138.9m eta 2.7h
+[train] eval iter 88000 val_loss 3.1384 ppl 23.07
+[train] iter 88020/94000 loss 3.2118 smooth 3.0340 lr 8.58e-05 18.9k tok/s elapsed 139.4m eta 2.9h
+[train] iter 88040/94000 loss 2.8238 smooth 3.0127 lr 8.54e-05 12.3k tok/s elapsed 140.3m eta 4.4h
+[train] iter 88060/94000 loss 3.0312 smooth 3.0065 lr 8.51e-05 14.4k tok/s elapsed 141.1m eta 3.8h
+[train] iter 88080/94000 loss 2.7497 smooth 2.9929 lr 8.47e-05 20.0k tok/s elapsed 141.6m eta 2.7h
+[train] iter 88100/94000 loss 3.0243 smooth 3.0177 lr 8.43e-05 20.1k tok/s elapsed 142.2m eta 2.7h
+[train] iter 88120/94000 loss 3.1476 smooth 3.0104 lr 8.40e-05 20.1k tok/s elapsed 142.7m eta 2.7h
+[train] iter 88140/94000 loss 3.1117 smooth 3.0015 lr 8.36e-05 20.2k tok/s elapsed 143.3m eta 2.6h
+[train] iter 88160/94000 loss 3.0162 smooth 2.9776 lr 8.32e-05 19.9k tok/s elapsed 143.8m eta 2.7h
+[train] iter 88180/94000 loss 2.9722 smooth 3.0182 lr 8.29e-05 19.7k tok/s elapsed 144.4m eta 2.7h
+[train] iter 88200/94000 loss 2.8300 smooth 3.0130 lr 8.25e-05 19.8k tok/s elapsed 144.9m eta 2.7h
+[train] iter 88220/94000 loss 3.1093 smooth 3.0178 lr 8.22e-05 20.3k tok/s elapsed 145.4m eta 2.6h
+[train] iter 88240/94000 loss 3.0401 smooth 3.0298 lr 8.18e-05 20.7k tok/s elapsed 146.0m eta 2.5h
+[train] eval iter 88250 val_loss 3.1335 ppl 22.95
+[train] saved best model (val 3.1335)
+[train] iter 88260/94000 loss 3.0272 smooth 3.0359 lr 8.14e-05 19.7k tok/s elapsed 146.5m eta 2.7h
+[train] iter 88280/94000 loss 3.1120 smooth 3.0524 lr 8.11e-05 21.0k tok/s elapsed 147.0m eta 2.5h
+[train] iter 88300/94000 loss 3.0159 smooth 3.0131 lr 8.07e-05 21.0k tok/s elapsed 147.6m eta 2.5h
+[train] iter 88320/94000 loss 3.0765 smooth 3.0529 lr 8.03e-05 21.2k tok/s elapsed 148.1m eta 2.4h
+[train] iter 88340/94000 loss 2.8904 smooth 3.0042 lr 8.00e-05 20.9k tok/s elapsed 148.6m eta 2.5h
+[train] iter 88360/94000 loss 3.0704 smooth 3.0211 lr 7.96e-05 21.6k tok/s elapsed 149.1m eta 2.4h
+[train] iter 88380/94000 loss 2.9184 smooth 2.9788 lr 7.92e-05 22.8k tok/s elapsed 149.6m eta 2.2h
+[train] iter 88400/94000 loss 3.0890 smooth 2.9898 lr 7.89e-05 23.1k tok/s elapsed 150.1m eta 2.2h
+[train] iter 88420/94000 loss 3.0384 smooth 2.9990 lr 7.85e-05 23.4k tok/s elapsed 150.5m eta 2.2h
+[train] iter 88440/94000 loss 3.0885 smooth 3.0171 lr 7.81e-05 23.8k tok/s elapsed 151.0m eta 2.1h
+[train] iter 88460/94000 loss 3.0086 smooth 3.0085 lr 7.78e-05 24.0k tok/s elapsed 151.4m eta 2.1h
+[train] iter 88480/94000 loss 2.9061 smooth 3.0101 lr 7.74e-05 23.7k tok/s elapsed 151.9m eta 2.1h
+[train] iter 88500/94000 loss 3.1386 smooth 3.0383 lr 7.70e-05 13.5k tok/s elapsed 152.7m eta 3.7h
+[train] eval iter 88500 val_loss 3.1302 ppl 22.88
+[train] saved best model (val 3.1302)
+[train] iter 88520/94000 loss 3.0201 smooth 2.9994 lr 7.67e-05 17.7k tok/s elapsed 153.3m eta 2.8h
+[train] iter 88540/94000 loss 3.0187 smooth 3.0263 lr 7.63e-05 22.4k tok/s elapsed 153.8m eta 2.2h
+[train] iter 88560/94000 loss 2.9499 smooth 3.0380 lr 7.59e-05 22.3k tok/s elapsed 154.3m eta 2.2h
+[train] iter 88580/94000 loss 2.9357 smooth 3.0061 lr 7.56e-05 22.3k tok/s elapsed 154.8m eta 2.2h
+[train] iter 88600/94000 loss 3.0528 smooth 3.0554 lr 7.52e-05 22.2k tok/s elapsed 155.3m eta 2.2h
+[train] iter 88620/94000 loss 3.0493 smooth 3.0148 lr 7.49e-05 22.1k tok/s elapsed 155.8m eta 2.2h
+[train] iter 88640/94000 loss 3.0892 smooth 3.0089 lr 7.45e-05 22.1k tok/s elapsed 156.3m eta 2.2h
+[train] iter 88660/94000 loss 2.9073 smooth 3.0024 lr 7.41e-05 22.1k tok/s elapsed 156.8m eta 2.2h
+[train] iter 88680/94000 loss 2.9946 smooth 3.0339 lr 7.38e-05 22.0k tok/s elapsed 157.3m eta 2.2h
+[train] iter 88700/94000 loss 3.0713 smooth 2.9945 lr 7.34e-05 22.0k tok/s elapsed 157.8m eta 2.2h
+[train] iter 88720/94000 loss 2.9610 smooth 3.0117 lr 7.30e-05 22.1k tok/s elapsed 158.3m eta 2.2h
+[train] iter 88740/94000 loss 2.9234 smooth 3.0163 lr 7.27e-05 22.0k tok/s elapsed 158.8m eta 2.2h
+[train] eval iter 88750 val_loss 3.1317 ppl 22.91
+[train] iter 88760/94000 loss 2.9588 smooth 3.0145 lr 7.23e-05 21.2k tok/s elapsed 159.3m eta 2.3h
+[train] iter 88780/94000 loss 3.1285 smooth 3.0103 lr 7.20e-05 22.1k tok/s elapsed 159.8m eta 2.2h
+[train] iter 88800/94000 loss 3.0422 smooth 2.9981 lr 7.16e-05 22.0k tok/s elapsed 160.3m eta 2.2h
+[train] iter 88820/94000 loss 2.8611 smooth 2.9895 lr 7.12e-05 22.0k tok/s elapsed 160.8m eta 2.1h
+[train] iter 88840/94000 loss 2.9565 smooth 3.0340 lr 7.09e-05 22.1k tok/s elapsed 161.2m eta 2.1h
+[train] iter 88860/94000 loss 3.1801 smooth 3.0343 lr 7.05e-05 22.0k tok/s elapsed 161.7m eta 2.1h
+[train] iter 88880/94000 loss 3.1494 smooth 3.0294 lr 7.02e-05 21.8k tok/s elapsed 162.2m eta 2.1h
+[train] iter 88900/94000 loss 3.1961 smooth 3.0412 lr 6.98e-05 22.0k tok/s elapsed 162.7m eta 2.1h
+[train] iter 88920/94000 loss 3.1105 smooth 3.0120 lr 6.94e-05 22.0k tok/s elapsed 163.2m eta 2.1h
+[train] iter 88940/94000 loss 2.8648 smooth 2.9828 lr 6.91e-05 21.8k tok/s elapsed 163.7m eta 2.1h
+[train] iter 88960/94000 loss 3.0231 smooth 3.0786 lr 6.87e-05 22.0k tok/s elapsed 164.2m eta 2.1h
+[train] iter 88980/94000 loss 3.0484 smooth 3.0035 lr 6.84e-05 22.0k tok/s elapsed 164.7m eta 2.1h
+[train] iter 89000/94000 loss 3.0184 smooth 2.9943 lr 6.80e-05 22.1k tok/s elapsed 165.2m eta 2.1h
+[train] eval iter 89000 val_loss 3.1260 ppl 22.78
+[train] saved best model (val 3.1260)
+[train] iter 89020/94000 loss 2.9948 smooth 3.0006 lr 6.77e-05 20.7k tok/s elapsed 165.8m eta 2.2h
+[train] iter 89040/94000 loss 2.9359 smooth 3.0092 lr 6.73e-05 21.9k tok/s elapsed 166.3m eta 2.1h
+[train] iter 89060/94000 loss 2.9136 smooth 3.0051 lr 6.69e-05 22.0k tok/s elapsed 166.8m eta 2.0h
+[train] iter 89080/94000 loss 2.9095 smooth 2.9780 lr 6.66e-05 22.1k tok/s elapsed 167.2m eta 2.0h
+[train] iter 89100/94000 loss 2.9983 smooth 3.0158 lr 6.62e-05 22.1k tok/s elapsed 167.7m eta 2.0h
+[train] iter 89120/94000 loss 2.9618 smooth 3.0244 lr 6.59e-05 22.0k tok/s elapsed 168.2m eta 2.0h
+[train] iter 89140/94000 loss 3.0389 smooth 3.0340 lr 6.55e-05 22.0k tok/s elapsed 168.7m eta 2.0h
+[train] iter 89160/94000 loss 2.9673 smooth 2.9981 lr 6.52e-05 22.0k tok/s elapsed 169.2m eta 2.0h
+[train] iter 89180/94000 loss 3.0638 smooth 3.0146 lr 6.48e-05 21.9k tok/s elapsed 169.7m eta 2.0h
+[train] iter 89200/94000 loss 2.9856 smooth 3.0024 lr 6.45e-05 22.1k tok/s elapsed 170.2m eta 2.0h
+[train] iter 89220/94000 loss 2.9778 smooth 3.0085 lr 6.41e-05 22.0k tok/s elapsed 170.7m eta 2.0h
+[train] iter 89240/94000 loss 2.8560 smooth 2.9644 lr 6.38e-05 22.2k tok/s elapsed 171.2m eta 2.0h
+[train] eval iter 89250 val_loss 3.1230 ppl 22.71
+[train] saved best model (val 3.1230)
+[train] iter 89260/94000 loss 3.1269 smooth 2.9823 lr 6.34e-05 20.9k tok/s elapsed 171.7m eta 2.1h
+[train] iter 89280/94000 loss 3.0043 smooth 2.9959 lr 6.31e-05 22.1k tok/s elapsed 172.2m eta 1.9h
+[train] iter 89300/94000 loss 2.9987 smooth 3.0133 lr 6.27e-05 22.0k tok/s elapsed 172.7m eta 1.9h
+[train] iter 89320/94000 loss 2.9682 smooth 3.0084 lr 6.24e-05 22.2k tok/s elapsed 173.2m eta 1.9h
+[train] iter 89340/94000 loss 2.9290 smooth 2.9919 lr 6.20e-05 22.0k tok/s elapsed 173.7m eta 1.9h
+[train] iter 89360/94000 loss 2.9840 smooth 3.0025 lr 6.17e-05 21.5k tok/s elapsed 174.2m eta 2.0h
+[train] iter 89380/94000 loss 2.9197 smooth 2.9970 lr 6.13e-05 21.2k tok/s elapsed 174.7m eta 2.0h
+[train] iter 89400/94000 loss 3.0065 smooth 3.0092 lr 6.10e-05 20.9k tok/s elapsed 175.3m eta 2.0h
+[train] iter 89420/94000 loss 2.9894 smooth 2.9926 lr 6.06e-05 20.8k tok/s elapsed 175.8m eta 2.0h
+[train] iter 89440/94000 loss 3.0251 smooth 3.0069 lr 6.03e-05 20.4k tok/s elapsed 176.3m eta 2.0h
+[train] iter 89460/94000 loss 3.1251 smooth 3.0444 lr 5.99e-05 20.3k tok/s elapsed 176.9m eta 2.0h
+[train] iter 89480/94000 loss 2.9753 smooth 2.9980 lr 5.96e-05 20.1k tok/s elapsed 177.4m eta 2.0h
+[train] iter 89500/94000 loss 3.2229 smooth 3.0022 lr 5.92e-05 20.4k tok/s elapsed 177.9m eta 2.0h
+[train] eval iter 89500 val_loss 3.1188 ppl 22.62
+[train] saved best model (val 3.1188)
+[train] iter 89520/94000 loss 3.0977 smooth 3.0303 lr 5.89e-05 19.3k tok/s elapsed 178.5m eta 2.1h
+[train] iter 89540/94000 loss 3.1555 smooth 3.0203 lr 5.86e-05 21.0k tok/s elapsed 179.0m eta 1.9h
+[train] iter 89560/94000 loss 3.1946 smooth 3.0290 lr 5.82e-05 21.4k tok/s elapsed 179.5m eta 1.9h
+[train] iter 89580/94000 loss 2.9479 smooth 3.0092 lr 5.79e-05 21.3k tok/s elapsed 180.0m eta 1.9h
+[train] iter 89600/94000 loss 3.0369 smooth 3.0088 lr 5.75e-05 21.6k tok/s elapsed 180.6m eta 1.9h
+[train] iter 89620/94000 loss 2.9030 smooth 3.0167 lr 5.72e-05 21.5k tok/s elapsed 181.1m eta 1.9h
+[train] iter 89640/94000 loss 3.0781 smooth 3.0424 lr 5.69e-05 20.6k tok/s elapsed 181.6m eta 1.9h
+[train] iter 89660/94000 loss 3.0281 smooth 3.0062 lr 5.65e-05 20.6k tok/s elapsed 182.1m eta 1.9h
+[train] iter 89680/94000 loss 3.0020 smooth 3.0171 lr 5.62e-05 20.3k tok/s elapsed 182.7m eta 1.9h
+[train] iter 89700/94000 loss 3.0224 smooth 2.9956 lr 5.58e-05 20.3k tok/s elapsed 183.2m eta 1.9h
+[train] iter 89720/94000 loss 3.0546 smooth 2.9810 lr 5.55e-05 20.3k tok/s elapsed 183.7m eta 1.9h
+[train] iter 89740/94000 loss 3.0832 smooth 3.0062 lr 5.52e-05 20.4k tok/s elapsed 184.3m eta 1.9h
+[train] eval iter 89750 val_loss 3.1187 ppl 22.62
+[train] saved best model (val 3.1187)
+[train] iter 89760/94000 loss 3.0477 smooth 2.9949 lr 5.48e-05 17.4k tok/s elapsed 184.9m eta 2.2h
+[train] iter 89780/94000 loss 2.9169 smooth 3.0021 lr 5.45e-05 20.3k tok/s elapsed 185.4m eta 1.9h
+[train] iter 89800/94000 loss 2.7227 smooth 2.9923 lr 5.42e-05 20.2k tok/s elapsed 186.0m eta 1.9h
+[train] iter 89820/94000 loss 3.0806 smooth 3.0018 lr 5.38e-05 20.5k tok/s elapsed 186.5m eta 1.9h
+[train] iter 89840/94000 loss 2.8378 smooth 2.9801 lr 5.35e-05 20.6k tok/s elapsed 187.0m eta 1.8h
+[train] iter 89860/94000 loss 3.0825 smooth 2.9848 lr 5.32e-05 20.8k tok/s elapsed 187.6m eta 1.8h
+[train] iter 89880/94000 loss 3.0309 smooth 3.0016 lr 5.29e-05 21.0k tok/s elapsed 188.1m eta 1.8h
+[train] iter 89900/94000 loss 2.9033 smooth 3.0093 lr 5.25e-05 21.1k tok/s elapsed 188.6m eta 1.8h
+[train] iter 89920/94000 loss 2.9208 smooth 2.9839 lr 5.22e-05 21.2k tok/s elapsed 189.1m eta 1.8h
+[train] iter 89940/94000 loss 3.0705 smooth 3.0011 lr 5.19e-05 20.8k tok/s elapsed 189.6m eta 1.8h
+[train] iter 89960/94000 loss 2.9403 smooth 2.9852 lr 5.15e-05 20.1k tok/s elapsed 190.2m eta 1.8h
+[train] iter 89980/94000 loss 2.9046 smooth 2.9853 lr 5.12e-05 19.8k tok/s elapsed 190.7m eta 1.9h
+[train] iter 90000/94000 loss 3.0141 smooth 2.9757 lr 5.09e-05 18.8k tok/s elapsed 191.3m eta 1.9h
+[train] eval iter 90000 val_loss 3.1148 ppl 22.53
+[train] saved best model (val 3.1148)
+[train] iter 90020/94000 loss 3.0870 smooth 3.0325 lr 5.06e-05 17.6k tok/s elapsed 191.9m eta 2.1h
+[train] iter 90040/94000 loss 3.0069 smooth 3.0076 lr 5.03e-05 18.5k tok/s elapsed 192.5m eta 1.9h
+[train] iter 90060/94000 loss 2.8099 smooth 2.9828 lr 4.99e-05 19.2k tok/s elapsed 193.1m eta 1.9h
+[train] iter 90080/94000 loss 2.8895 smooth 2.9697 lr 4.96e-05 18.5k tok/s elapsed 193.7m eta 1.9h
+[train] iter 90100/94000 loss 3.0376 smooth 3.0036 lr 4.93e-05 18.2k tok/s elapsed 194.3m eta 1.9h
+[train] iter 90120/94000 loss 2.9284 smooth 3.0167 lr 4.90e-05 18.3k tok/s elapsed 194.9m eta 1.9h
+[train] iter 90140/94000 loss 2.9707 smooth 3.0108 lr 4.87e-05 18.4k tok/s elapsed 195.5m eta 1.9h
+[train] iter 90160/94000 loss 2.8990 smooth 2.9680 lr 4.83e-05 18.5k tok/s elapsed 196.1m eta 1.9h
+[train] iter 90180/94000 loss 2.9874 smooth 2.9834 lr 4.80e-05 18.6k tok/s elapsed 196.7m eta 1.9h
+[train] iter 90200/94000 loss 3.0747 smooth 2.9841 lr 4.77e-05 18.8k tok/s elapsed 197.2m eta 1.8h
+[train] iter 90220/94000 loss 2.9657 smooth 2.9807 lr 4.74e-05 18.8k tok/s elapsed 197.8m eta 1.8h
+[train] iter 90240/94000 loss 2.7589 smooth 2.9549 lr 4.71e-05 18.5k tok/s elapsed 198.4m eta 1.9h
+[train] eval iter 90250 val_loss 3.1121 ppl 22.47
+[train] saved best model (val 3.1121)
+[train] iter 90260/94000 loss 3.0568 smooth 3.0147 lr 4.68e-05 17.3k tok/s elapsed 199.0m eta 2.0h
+[train] iter 90280/94000 loss 2.9733 smooth 2.9901 lr 4.65e-05 18.4k tok/s elapsed 199.6m eta 1.8h
+[train] iter 90300/94000 loss 3.0600 smooth 2.9971 lr 4.62e-05 18.5k tok/s elapsed 200.2m eta 1.8h
+[train] iter 90320/94000 loss 2.9317 smooth 2.9631 lr 4.59e-05 18.5k tok/s elapsed 200.8m eta 1.8h
+[train] iter 90340/94000 loss 2.7486 smooth 2.9895 lr 4.55e-05 18.5k tok/s elapsed 201.4m eta 1.8h
+[train] iter 90360/94000 loss 2.8060 smooth 2.9717 lr 4.52e-05 18.5k tok/s elapsed 202.0m eta 1.8h
+[train] iter 90380/94000 loss 3.0810 smooth 2.9939 lr 4.49e-05 18.5k tok/s elapsed 202.6m eta 1.8h
+[train] iter 90400/94000 loss 3.0718 smooth 3.0040 lr 4.46e-05 18.6k tok/s elapsed 203.2m eta 1.8h
+[train] iter 90420/94000 loss 2.8933 smooth 2.9662 lr 4.43e-05 18.4k tok/s elapsed 203.8m eta 1.8h
+[train] iter 90440/94000 loss 2.9000 smooth 2.9682 lr 4.40e-05 18.6k tok/s elapsed 204.3m eta 1.7h
+[train] iter 90460/94000 loss 3.0175 smooth 2.9981 lr 4.37e-05 18.6k tok/s elapsed 204.9m eta 1.7h
+[train] iter 90480/94000 loss 2.7033 smooth 2.9776 lr 4.34e-05 18.6k tok/s elapsed 205.5m eta 1.7h
+[train] iter 90500/94000 loss 2.9833 smooth 2.9837 lr 4.31e-05 18.9k tok/s elapsed 206.1m eta 1.7h
+[train] eval iter 90500 val_loss 3.1106 ppl 22.43
+[train] saved best model (val 3.1106)
+[train] iter 90520/94000 loss 3.0716 smooth 2.9680 lr 4.28e-05 17.7k tok/s elapsed 206.7m eta 1.8h
+[train] iter 90540/94000 loss 2.9765 smooth 2.9723 lr 4.25e-05 18.7k tok/s elapsed 207.3m eta 1.7h
+[train] iter 90560/94000 loss 2.9716 smooth 3.0087 lr 4.22e-05 18.6k tok/s elapsed 207.9m eta 1.7h
+[train] iter 90580/94000 loss 3.1151 smooth 3.0156 lr 4.20e-05 18.6k tok/s elapsed 208.5m eta 1.7h
+[train] iter 90600/94000 loss 2.9966 smooth 2.9946 lr 4.17e-05 18.7k tok/s elapsed 209.1m eta 1.7h
+[train] iter 90620/94000 loss 2.9805 smooth 2.9754 lr 4.14e-05 18.5k tok/s elapsed 209.6m eta 1.7h
+[train] iter 90640/94000 loss 2.9510 smooth 2.9526 lr 4.11e-05 18.6k tok/s elapsed 210.2m eta 1.6h
+[train] iter 90660/94000 loss 3.0119 smooth 2.9666 lr 4.08e-05 18.5k tok/s elapsed 210.8m eta 1.6h
+[train] iter 90680/94000 loss 2.8480 smooth 2.9615 lr 4.05e-05 18.5k tok/s elapsed 211.4m eta 1.6h
+[train] iter 90700/94000 loss 2.8440 smooth 2.9367 lr 4.02e-05 18.4k tok/s elapsed 212.0m eta 1.6h
+[train] iter 90720/94000 loss 3.0337 smooth 3.0047 lr 3.99e-05 18.4k tok/s elapsed 212.6m eta 1.6h
+[train] iter 90740/94000 loss 2.9467 smooth 3.0051 lr 3.97e-05 18.6k tok/s elapsed 213.2m eta 1.6h
+[train] eval iter 90750 val_loss 3.1101 ppl 22.42
+[train] saved best model (val 3.1101)
+[train] iter 90760/94000 loss 3.1426 smooth 3.0059 lr 3.94e-05 17.5k tok/s elapsed 213.8m eta 1.7h
+[train] iter 90780/94000 loss 3.0238 smooth 3.0244 lr 3.91e-05 18.4k tok/s elapsed 214.4m eta 1.6h
+[train] iter 90800/94000 loss 2.9337 smooth 2.9521 lr 3.88e-05 19.4k tok/s elapsed 215.0m eta 1.5h
+[train] iter 90820/94000 loss 2.9963 smooth 2.9818 lr 3.85e-05 20.6k tok/s elapsed 215.5m eta 1.4h
+[train] iter 90840/94000 loss 2.9659 smooth 2.9562 lr 3.83e-05 20.9k tok/s elapsed 216.0m eta 1.4h
+[train] iter 90860/94000 loss 3.0259 smooth 2.9960 lr 3.80e-05 21.1k tok/s elapsed 216.5m eta 1.4h
+[train] iter 90880/94000 loss 3.0061 smooth 2.9571 lr 3.77e-05 21.3k tok/s elapsed 217.0m eta 1.3h
+[train] iter 90900/94000 loss 2.7817 smooth 2.9428 lr 3.74e-05 21.4k tok/s elapsed 217.6m eta 1.3h
+[train] iter 90920/94000 loss 2.9468 smooth 3.0044 lr 3.72e-05 21.5k tok/s elapsed 218.1m eta 1.3h
+[train] iter 90940/94000 loss 2.9488 smooth 2.9845 lr 3.69e-05 21.5k tok/s elapsed 218.6m eta 1.3h
+[train] iter 90960/94000 loss 2.9478 smooth 2.9755 lr 3.66e-05 20.8k tok/s elapsed 219.1m eta 1.3h
+[train] iter 90980/94000 loss 3.1174 smooth 2.9695 lr 3.64e-05 20.4k tok/s elapsed 219.6m eta 1.3h
+[train] iter 91000/94000 loss 3.0405 smooth 2.9666 lr 3.61e-05 20.2k tok/s elapsed 220.2m eta 1.4h
+[train] eval iter 91000 val_loss 3.1045 ppl 22.30
+[train] saved best model (val 3.1045)
+[train] iter 91020/94000 loss 3.1115 smooth 2.9597 lr 3.58e-05 18.9k tok/s elapsed 220.8m eta 1.4h
+[train] iter 91040/94000 loss 2.9020 smooth 3.0124 lr 3.56e-05 20.1k tok/s elapsed 221.3m eta 1.3h
+[train] iter 91060/94000 loss 2.9758 smooth 2.9401 lr 3.53e-05 20.2k tok/s elapsed 221.8m eta 1.3h
+[train] iter 91080/94000 loss 2.9167 smooth 2.9602 lr 3.50e-05 20.8k tok/s elapsed 222.4m eta 1.3h
+[train] iter 91100/94000 loss 2.9410 smooth 2.9865 lr 3.48e-05 20.7k tok/s elapsed 222.9m eta 1.3h
+[train] iter 91120/94000 loss 3.2086 smooth 3.0007 lr 3.45e-05 20.4k tok/s elapsed 223.4m eta 1.3h
+[train] iter 91140/94000 loss 2.8634 smooth 2.9780 lr 3.43e-05 20.4k tok/s elapsed 224.0m eta 1.3h
+[train] iter 91160/94000 loss 3.1065 smooth 2.9843 lr 3.40e-05 20.3k tok/s elapsed 224.5m eta 1.3h
+[train] iter 91180/94000 loss 3.0721 smooth 2.9885 lr 3.38e-05 20.3k tok/s elapsed 225.0m eta 1.3h
+[train] iter 91200/94000 loss 2.9126 smooth 2.9881 lr 3.35e-05 20.5k tok/s elapsed 225.6m eta 1.2h
+[train] iter 91220/94000 loss 2.9508 smooth 2.9582 lr 3.33e-05 21.1k tok/s elapsed 226.1m eta 1.2h
+[train] iter 91240/94000 loss 2.9458 smooth 3.0073 lr 3.30e-05 21.3k tok/s elapsed 226.6m eta 1.2h
+[train] eval iter 91250 val_loss 3.1008 ppl 22.22
+[train] saved best model (val 3.1008)
+[train] iter 91260/94000 loss 3.0406 smooth 2.9750 lr 3.28e-05 20.1k tok/s elapsed 227.1m eta 1.2h
+[train] iter 91280/94000 loss 3.2017 smooth 3.0317 lr 3.25e-05 20.7k tok/s elapsed 227.7m eta 1.2h
+[train] iter 91300/94000 loss 3.1009 smooth 3.0089 lr 3.23e-05 20.3k tok/s elapsed 228.2m eta 1.2h
+[train] iter 91320/94000 loss 3.1534 smooth 2.9804 lr 3.20e-05 20.4k tok/s elapsed 228.7m eta 1.2h
+[train] iter 91340/94000 loss 3.0602 smooth 3.0199 lr 3.18e-05 20.6k tok/s elapsed 229.3m eta 1.2h
+[train] iter 91360/94000 loss 2.7856 smooth 2.9544 lr 3.15e-05 20.4k tok/s elapsed 229.8m eta 1.2h
+[train] iter 91380/94000 loss 3.0012 smooth 2.9849 lr 3.13e-05 20.3k tok/s elapsed 230.4m eta 1.2h
+[train] iter 91400/94000 loss 3.0061 smooth 3.0015 lr 3.11e-05 20.1k tok/s elapsed 230.9m eta 1.2h
+[train] iter 91420/94000 loss 3.0644 smooth 2.9713 lr 3.08e-05 19.6k tok/s elapsed 231.5m eta 1.2h
+[train] iter 91440/94000 loss 2.9435 smooth 2.9659 lr 3.06e-05 19.4k tok/s elapsed 232.0m eta 1.2h
+[train] iter 91460/94000 loss 3.1232 smooth 3.0378 lr 3.04e-05 19.7k tok/s elapsed 232.6m eta 1.2h
+[train] iter 91480/94000 loss 3.1432 smooth 3.0088 lr 3.01e-05 19.9k tok/s elapsed 233.1m eta 1.2h
+[train] iter 91500/94000 loss 3.0745 smooth 2.9952 lr 2.99e-05 19.3k tok/s elapsed 233.7m eta 1.2h
+[train] eval iter 91500 val_loss 3.0998 ppl 22.19
+[train] saved best model (val 3.0998)
+[train] iter 91520/94000 loss 2.9214 smooth 2.9696 lr 2.97e-05 17.5k tok/s elapsed 234.3m eta 1.3h
+[train] iter 91540/94000 loss 3.0363 smooth 2.9678 lr 2.94e-05 19.1k tok/s elapsed 234.9m eta 1.2h
+[train] iter 91560/94000 loss 3.1290 smooth 2.9956 lr 2.92e-05 19.0k tok/s elapsed 235.5m eta 1.2h
+[train] iter 91580/94000 loss 2.9859 smooth 2.9408 lr 2.90e-05 18.9k tok/s elapsed 236.0m eta 1.2h
+[train] iter 91600/94000 loss 3.0097 smooth 2.9440 lr 2.88e-05 19.0k tok/s elapsed 236.6m eta 1.1h
+[train] iter 91620/94000 loss 2.8737 smooth 2.9428 lr 2.86e-05 19.0k tok/s elapsed 237.2m eta 1.1h
+[train] iter 91640/94000 loss 3.1411 smooth 3.0065 lr 2.83e-05 18.7k tok/s elapsed 237.8m eta 1.2h
+[train] iter 91660/94000 loss 2.9998 smooth 2.9879 lr 2.81e-05 18.6k tok/s elapsed 238.4m eta 1.1h
+[train] iter 91680/94000 loss 3.0598 smooth 3.0196 lr 2.79e-05 18.6k tok/s elapsed 238.9m eta 1.1h
+[train] iter 91700/94000 loss 3.0737 smooth 2.9868 lr 2.77e-05 18.7k tok/s elapsed 239.5m eta 1.1h
+[train] iter 91720/94000 loss 2.9823 smooth 2.9859 lr 2.75e-05 18.7k tok/s elapsed 240.1m eta 1.1h
+[train] iter 91740/94000 loss 2.9254 smooth 2.9992 lr 2.73e-05 18.7k tok/s elapsed 240.7m eta 1.1h
+[train] eval iter 91750 val_loss 3.0979 ppl 22.15
+[train] saved best model (val 3.0979)
+[train] iter 91760/94000 loss 3.1207 smooth 3.0125 lr 2.71e-05 17.7k tok/s elapsed 241.3m eta 1.2h
+[train] iter 91780/94000 loss 2.8572 smooth 2.9593 lr 2.68e-05 18.3k tok/s elapsed 241.9m eta 1.1h
+[train] iter 91800/94000 loss 2.7308 smooth 2.9493 lr 2.66e-05 18.4k tok/s elapsed 242.5m eta 1.1h
+[train] iter 91820/94000 loss 3.0035 smooth 3.0083 lr 2.64e-05 18.7k tok/s elapsed 243.1m eta 1.1h
+[train] iter 91840/94000 loss 2.9582 smooth 2.9784 lr 2.62e-05 18.5k tok/s elapsed 243.7m eta 1.1h
+[train] iter 91860/94000 loss 2.9735 smooth 2.9834 lr 2.60e-05 18.5k tok/s elapsed 244.3m eta 1.1h
+[train] iter 91880/94000 loss 3.0950 smooth 2.9424 lr 2.58e-05 18.8k tok/s elapsed 244.8m eta 1.0h
+[train] iter 91900/94000 loss 2.8025 smooth 2.9352 lr 2.56e-05 18.2k tok/s elapsed 245.4m eta 1.1h
+[train] iter 91920/94000 loss 2.8024 smooth 2.9588 lr 2.54e-05 18.1k tok/s elapsed 246.1m eta 1.0h
+[train] iter 91940/94000 loss 2.9087 smooth 2.9588 lr 2.52e-05 18.6k tok/s elapsed 246.6m eta 1.0h
+[train] iter 91960/94000 loss 2.9753 smooth 2.9824 lr 2.51e-05 18.7k tok/s elapsed 247.2m eta 1.0h
+[train] iter 91980/94000 loss 2.9314 smooth 2.9561 lr 2.49e-05 18.0k tok/s elapsed 247.8m eta 1.0h
+[train] iter 92000/94000 loss 3.1207 smooth 2.9750 lr 2.47e-05 18.2k tok/s elapsed 248.4m eta 1.0h
+[train] eval iter 92000 val_loss 3.0957 ppl 22.10
+[train] saved best model (val 3.0957)
+[train] iter 92020/94000 loss 2.9269 smooth 2.9711 lr 2.45e-05 17.7k tok/s elapsed 249.0m eta 1.0h
+[train] iter 92040/94000 loss 3.0752 smooth 3.0069 lr 2.43e-05 18.8k tok/s elapsed 249.6m eta 0.9h
+[train] iter 92060/94000 loss 2.9453 smooth 2.9814 lr 2.41e-05 18.7k tok/s elapsed 250.2m eta 0.9h
+[train] iter 92080/94000 loss 3.0231 smooth 2.9954 lr 2.39e-05 18.9k tok/s elapsed 250.8m eta 0.9h
+[train] iter 92100/94000 loss 2.9584 smooth 2.9923 lr 2.37e-05 18.8k tok/s elapsed 251.4m eta 0.9h
+[train] iter 92120/94000 loss 3.0559 smooth 3.0018 lr 2.36e-05 18.5k tok/s elapsed 252.0m eta 0.9h
+[train] iter 92140/94000 loss 3.0313 smooth 2.9493 lr 2.34e-05 18.3k tok/s elapsed 252.6m eta 0.9h
+[train] iter 92160/94000 loss 3.0353 smooth 2.9397 lr 2.32e-05 18.6k tok/s elapsed 253.2m eta 0.9h
+[train] iter 92180/94000 loss 2.9658 smooth 2.9882 lr 2.30e-05 18.4k tok/s elapsed 253.7m eta 0.9h
+[train] iter 92200/94000 loss 2.9157 smooth 2.9880 lr 2.29e-05 18.5k tok/s elapsed 254.3m eta 0.9h
+[train] iter 92220/94000 loss 3.1481 smooth 3.0040 lr 2.27e-05 18.3k tok/s elapsed 254.9m eta 0.9h
+[train] iter 92240/94000 loss 2.9841 smooth 2.9776 lr 2.25e-05 18.0k tok/s elapsed 255.5m eta 0.9h
+[train] eval iter 92250 val_loss 3.0938 ppl 22.06
+[train] saved best model (val 3.0938)
+[train] iter 92260/94000 loss 2.9689 smooth 2.9617 lr 2.24e-05 17.0k tok/s elapsed 256.2m eta 0.9h
+[train] iter 92280/94000 loss 2.8864 smooth 2.9746 lr 2.22e-05 18.3k tok/s elapsed 256.8m eta 0.9h
+[train] iter 92300/94000 loss 2.9065 smooth 2.9920 lr 2.20e-05 18.4k tok/s elapsed 257.4m eta 0.8h
+[train] iter 92320/94000 loss 2.9168 smooth 2.9870 lr 2.19e-05 18.4k tok/s elapsed 258.0m eta 0.8h
+[train] iter 92340/94000 loss 2.8366 smooth 2.9438 lr 2.17e-05 18.3k tok/s elapsed 258.6m eta 0.8h
+[train] iter 92360/94000 loss 2.9937 smooth 2.9623 lr 2.16e-05 18.3k tok/s elapsed 259.2m eta 0.8h
+[train] iter 92380/94000 loss 2.9575 smooth 2.9616 lr 2.14e-05 18.0k tok/s elapsed 259.8m eta 0.8h
+[train] iter 92400/94000 loss 3.1077 smooth 2.9739 lr 2.12e-05 18.1k tok/s elapsed 260.4m eta 0.8h
+[train] iter 92420/94000 loss 2.9073 smooth 2.9803 lr 2.11e-05 18.2k tok/s elapsed 261.0m eta 0.8h
+[train] iter 92440/94000 loss 3.0171 smooth 2.9689 lr 2.09e-05 18.3k tok/s elapsed 261.6m eta 0.8h
+[train] iter 92460/94000 loss 2.9541 smooth 2.9761 lr 2.08e-05 17.9k tok/s elapsed 262.2m eta 0.8h
+[train] iter 92480/94000 loss 2.9350 smooth 2.9648 lr 2.06e-05 10.5k tok/s elapsed 263.2m eta 1.3h
+[train] iter 92500/94000 loss 2.9912 smooth 3.0178 lr 2.05e-05 15.3k tok/s elapsed 263.9m eta 0.9h
+[train] eval iter 92500 val_loss 3.0929 ppl 22.04
+[train] saved best model (val 3.0929)
+[train] iter 92520/94000 loss 2.9940 smooth 2.9922 lr 2.04e-05 17.6k tok/s elapsed 264.5m eta 0.8h
+[train] iter 92540/94000 loss 3.0110 smooth 2.9929 lr 2.02e-05 18.8k tok/s elapsed 265.1m eta 0.7h
+[train] iter 92560/94000 loss 3.0556 smooth 3.0096 lr 2.01e-05 19.0k tok/s elapsed 265.7m eta 0.7h
+[train] iter 92580/94000 loss 2.8231 smooth 2.9794 lr 1.99e-05 19.3k tok/s elapsed 266.3m eta 0.7h
+[train] iter 92600/94000 loss 3.0643 smooth 2.9771 lr 1.98e-05 19.2k tok/s elapsed 266.8m eta 0.7h
+[train] iter 92620/94000 loss 3.1002 smooth 2.9599 lr 1.97e-05 18.7k tok/s elapsed 267.4m eta 0.7h
+[train] iter 92640/94000 loss 3.0931 smooth 2.9507 lr 1.95e-05 19.1k tok/s elapsed 268.0m eta 0.6h
+[train] iter 92660/94000 loss 2.9225 smooth 2.9729 lr 1.94e-05 19.4k tok/s elapsed 268.6m eta 0.6h
+[train] iter 92680/94000 loss 3.0090 smooth 3.0056 lr 1.93e-05 19.4k tok/s elapsed 269.1m eta 0.6h
+[train] iter 92700/94000 loss 2.7515 smooth 2.9534 lr 1.91e-05 18.7k tok/s elapsed 269.7m eta 0.6h
+[train] iter 92720/94000 loss 2.9913 smooth 2.9890 lr 1.90e-05 18.5k tok/s elapsed 270.3m eta 0.6h
+[train] iter 92740/94000 loss 2.9886 smooth 3.0173 lr 1.89e-05 18.2k tok/s elapsed 270.9m eta 0.6h
+[train] eval iter 92750 val_loss 3.0932 ppl 22.05
+[train] iter 92760/94000 loss 3.0691 smooth 2.9946 lr 1.88e-05 17.4k tok/s elapsed 271.5m eta 0.6h
+[train] iter 92780/94000 loss 2.8614 smooth 2.9684 lr 1.87e-05 18.4k tok/s elapsed 272.1m eta 0.6h
+[train] iter 92800/94000 loss 3.2057 smooth 3.0098 lr 1.85e-05 18.9k tok/s elapsed 272.7m eta 0.6h
+[train] iter 92820/94000 loss 3.0624 smooth 2.9669 lr 1.84e-05 19.1k tok/s elapsed 273.3m eta 0.6h
+[train] iter 92840/94000 loss 2.8166 smooth 2.9224 lr 1.83e-05 18.6k tok/s elapsed 273.9m eta 0.6h
+[train] iter 92860/94000 loss 2.9458 smooth 2.9549 lr 1.82e-05 18.4k tok/s elapsed 274.4m eta 0.6h
+[train] iter 92880/94000 loss 2.8678 smooth 2.9670 lr 1.81e-05 18.6k tok/s elapsed 275.0m eta 0.5h
+[train] iter 92900/94000 loss 2.7833 smooth 2.9571 lr 1.80e-05 19.4k tok/s elapsed 275.6m eta 0.5h
+[train] iter 92920/94000 loss 3.1330 smooth 2.9743 lr 1.79e-05 19.4k tok/s elapsed 276.2m eta 0.5h
+[train] iter 92940/94000 loss 2.6857 smooth 2.9565 lr 1.78e-05 20.1k tok/s elapsed 276.7m eta 0.5h
+[train] iter 92960/94000 loss 3.1060 smooth 2.9627 lr 1.77e-05 20.2k tok/s elapsed 277.2m eta 0.5h
+[train] iter 92980/94000 loss 2.9797 smooth 2.9716 lr 1.76e-05 19.8k tok/s elapsed 277.8m eta 0.5h
+[train] iter 93000/94000 loss 2.7139 smooth 2.9343 lr 1.75e-05 19.9k tok/s elapsed 278.3m eta 0.5h
+[train] eval iter 93000 val_loss 3.0913 ppl 22.01
+[train] saved best model (val 3.0913)
+[train] iter 93020/94000 loss 3.0370 smooth 2.9591 lr 1.74e-05 18.2k tok/s elapsed 278.9m eta 0.5h
+[train] iter 93040/94000 loss 3.1545 smooth 3.0025 lr 1.73e-05 19.6k tok/s elapsed 279.5m eta 0.4h
+[train] iter 93060/94000 loss 3.0921 smooth 3.0052 lr 1.72e-05 19.5k tok/s elapsed 280.1m eta 0.4h
+[train] iter 93080/94000 loss 2.7723 smooth 2.9099 lr 1.71e-05 19.5k tok/s elapsed 280.6m eta 0.4h
+[train] iter 93100/94000 loss 2.8485 smooth 2.9353 lr 1.70e-05 19.1k tok/s elapsed 281.2m eta 0.4h
+[train] iter 93120/94000 loss 3.0089 smooth 2.9594 lr 1.69e-05 19.2k tok/s elapsed 281.8m eta 0.4h
+[train] iter 93140/94000 loss 2.8900 smooth 2.9762 lr 1.68e-05 19.7k tok/s elapsed 282.3m eta 0.4h
+[train] iter 93160/94000 loss 2.9601 smooth 2.9791 lr 1.67e-05 19.8k tok/s elapsed 282.9m eta 0.4h
+[train] iter 93180/94000 loss 2.8105 smooth 2.9724 lr 1.67e-05 20.1k tok/s elapsed 283.4m eta 0.4h
+[train] iter 93200/94000 loss 2.9055 smooth 2.9564 lr 1.66e-05 20.4k tok/s elapsed 283.9m eta 0.4h
+[train] iter 93220/94000 loss 2.9621 smooth 2.9972 lr 1.65e-05 20.7k tok/s elapsed 284.5m eta 0.3h
+[train] iter 93240/94000 loss 3.1530 smooth 2.9831 lr 1.64e-05 20.7k tok/s elapsed 285.0m eta 0.3h
+[train] eval iter 93250 val_loss 3.0906 ppl 21.99
+[train] saved best model (val 3.0906)
+[train] iter 93260/94000 loss 3.0066 smooth 2.9793 lr 1.64e-05 19.5k tok/s elapsed 285.6m eta 0.3h
+[train] iter 93280/94000 loss 2.9996 smooth 2.9624 lr 1.63e-05 20.9k tok/s elapsed 286.1m eta 0.3h
+[train] iter 93300/94000 loss 2.8728 smooth 2.9733 lr 1.62e-05 21.0k tok/s elapsed 286.6m eta 0.3h
+[train] iter 93320/94000 loss 2.8249 smooth 2.9099 lr 1.61e-05 21.1k tok/s elapsed 287.1m eta 0.3h
+[train] iter 93340/94000 loss 2.9850 smooth 2.9961 lr 1.61e-05 20.7k tok/s elapsed 287.6m eta 0.3h
+[train] iter 93360/94000 loss 2.9502 smooth 2.9754 lr 1.60e-05 20.5k tok/s elapsed 288.2m eta 0.3h
+[train] iter 93380/94000 loss 2.9473 smooth 2.9746 lr 1.60e-05 20.5k tok/s elapsed 288.7m eta 0.3h
+[train] iter 93400/94000 loss 3.0254 smooth 2.9881 lr 1.59e-05 20.6k tok/s elapsed 289.2m eta 0.3h
+[train] iter 93420/94000 loss 2.9904 smooth 2.9860 lr 1.58e-05 20.8k tok/s elapsed 289.8m eta 0.3h
+[train] iter 93440/94000 loss 3.2240 smooth 2.9820 lr 1.58e-05 20.9k tok/s elapsed 290.3m eta 0.2h
+[train] iter 93460/94000 loss 3.0604 smooth 2.9744 lr 1.57e-05 20.4k tok/s elapsed 290.8m eta 0.2h
+[train] iter 93480/94000 loss 3.0511 smooth 2.9976 lr 1.57e-05 20.6k tok/s elapsed 291.4m eta 0.2h
+[train] iter 93500/94000 loss 2.8901 smooth 2.9727 lr 1.56e-05 20.9k tok/s elapsed 291.9m eta 0.2h
+[train] eval iter 93500 val_loss 3.0901 ppl 21.98
+[train] saved best model (val 3.0901)
+[train] iter 93520/94000 loss 3.0681 smooth 2.9644 lr 1.56e-05 19.5k tok/s elapsed 292.4m eta 0.2h
+[train] iter 93540/94000 loss 3.0294 smooth 2.9736 lr 1.55e-05 21.1k tok/s elapsed 293.0m eta 0.2h
+[train] iter 93560/94000 loss 2.9962 smooth 2.9380 lr 1.55e-05 21.0k tok/s elapsed 293.5m eta 0.2h
+[train] iter 93580/94000 loss 2.9256 smooth 2.9871 lr 1.54e-05 21.1k tok/s elapsed 294.0m eta 0.2h
+[train] iter 93600/94000 loss 2.9959 smooth 2.9593 lr 1.54e-05 21.1k tok/s elapsed 294.5m eta 0.2h
+[train] iter 93620/94000 loss 2.9415 smooth 2.9768 lr 1.54e-05 21.3k tok/s elapsed 295.0m eta 0.2h
+[train] iter 93640/94000 loss 3.0226 smooth 3.0073 lr 1.53e-05 21.2k tok/s elapsed 295.5m eta 0.2h
+[train] iter 93660/94000 loss 2.9626 smooth 2.9686 lr 1.53e-05 21.3k tok/s elapsed 296.1m eta 0.1h
+[train] iter 93680/94000 loss 2.8997 smooth 2.9627 lr 1.53e-05 21.3k tok/s elapsed 296.6m eta 0.1h
+[train] iter 93700/94000 loss 2.9442 smooth 2.9919 lr 1.52e-05 21.3k tok/s elapsed 297.1m eta 0.1h
+[train] iter 93720/94000 loss 2.7992 smooth 2.9694 lr 1.52e-05 21.4k tok/s elapsed 297.6m eta 0.1h
+[train] iter 93740/94000 loss 2.9881 smooth 2.9689 lr 1.52e-05 21.6k tok/s elapsed 298.1m eta 0.1h
+[train] eval iter 93750 val_loss 3.0890 ppl 21.96
+[train] saved best model (val 3.0890)
+[train] iter 93760/94000 loss 2.9210 smooth 3.0025 lr 1.51e-05 20.0k tok/s elapsed 298.6m eta 0.1h
+[train] iter 93780/94000 loss 3.0070 smooth 2.9838 lr 1.51e-05 21.5k tok/s elapsed 299.2m eta 0.1h
+[train] iter 93800/94000 loss 2.7457 smooth 2.9414 lr 1.51e-05 21.4k tok/s elapsed 299.7m eta 0.1h
+[train] iter 93820/94000 loss 2.9916 smooth 2.9729 lr 1.51e-05 21.2k tok/s elapsed 300.2m eta 0.1h
+[train] iter 93840/94000 loss 2.9510 smooth 2.9680 lr 1.51e-05 20.7k tok/s elapsed 300.7m eta 0.1h
+[train] iter 93860/94000 loss 3.1135 smooth 2.9793 lr 1.50e-05 21.2k tok/s elapsed 301.2m eta 0.1h
+[train] iter 93880/94000 loss 2.8002 smooth 2.9596 lr 1.50e-05 20.7k tok/s elapsed 301.7m eta 0.1h
+[train] iter 93900/94000 loss 2.7987 smooth 2.9479 lr 1.50e-05 20.6k tok/s elapsed 302.3m eta 0.0h
+[train] iter 93920/94000 loss 2.8878 smooth 2.9570 lr 1.50e-05 20.1k tok/s elapsed 302.8m eta 0.0h
+[train] iter 93940/94000 loss 3.1091 smooth 2.9775 lr 1.50e-05 19.9k tok/s elapsed 303.4m eta 0.0h
+[train] iter 93960/94000 loss 2.9840 smooth 2.9823 lr 1.50e-05 20.3k tok/s elapsed 303.9m eta 0.0h
+[train] iter 93980/94000 loss 2.9907 smooth 2.9905 lr 1.50e-05 20.0k tok/s elapsed 304.5m eta 0.0h
+[train] iter 94000/94000 loss 2.9278 smooth 2.9406 lr 1.50e-05 20.1k tok/s elapsed 305.0m eta 0.0h
+[train] eval iter 94000 val_loss 3.0878 ppl 21.93
+[train] saved best model (val 3.0878)
+[train] done iter 94000 tokens 3.080B in 5.08h
+[train] done

@@ -1,0 +1,8 @@
+device: NVIDIA GeForce RTX 5060 Laptop GPU  cap (12, 0)
+[ 8192x 640x1728] bf16   0.586 ms  fp8 FAILED: RuntimeError: mat1 and mat2 shapes cannot be multiplied (8192x640 and 1728x640)
+[ 8192x1728x 640] bf16   0.533 ms  fp8 FAILED: RuntimeError: mat1 and mat2 shapes cannot be multiplied (8192x1728 and 640x1728)
+[ 8192x 640x 640] bf16   0.219 ms  fp8 FAILED: RuntimeError: CUDA error: CUBLAS_STATUS_NOT_SUPPORTED when calling `cublasLtMatmulAlgoGetHeuristic( ltHandle, computeDesc.descriptor()
+[ 1024x 640x1728] bf16   0.069 ms  fp8 FAILED: RuntimeError: mat1 and mat2 shapes cannot be multiplied (1024x640 and 1728x640)
+
+full model step (micro 8 x seq 1024 = 8192 tok): 342 ms -> 23934 tok/s  (12.2 TFLOPS effective)
+peak memory: 6.17 GB
