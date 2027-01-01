@@ -149,7 +149,7 @@ Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{
 
 ## FP8 / FP4 的实测结论（RTX 5060 = sm_120，Blackwell）
 
-用户提议用 FP8/FP4（50 系擅长）。**实测后没有采用，依据在 `bench/`**：
+原计划用 FP8/FP4（50 系擅长），也是张量核心的核心卖点。**实测后没有采用，依据在 `bench/`**：
 
 1. `torch._scaled_mm`（cuBLASLt FP8 GEMM）在这张卡的 torch 2.11+cu128 上
    **对任何形状都不可用**：`CUBLAS_STATUS_NOT_SUPPORTED when calling
@@ -165,7 +165,7 @@ Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{
 
 所以：**bf16 是当前最优解**，实测 25k tok/s 已够在一天内跑完 2.1B token。
 
-补充 **FP4**（用户提到 5060 的 FP4 算力最强）：RTX 5060 Laptop 确实是 Blackwell（sm_120），
+补充 **FP4**（5060 的 FP4 算力最强）：RTX 5060 Laptop 确实是 Blackwell（sm_120），
 硬件有 FP4 tensor core，但**训练侧没有可用的 FP4 路径**——torchao 的 `mxfp4`/`nvfp4`
 量化器同样依赖 `torch._scaled_mm` + triton，两者在本机都不可用（上面第 1、3 条）。
 另外 FP4 训练需要 block-wise scaling 与 fp32 master 权重累加，小模型上精度损失通常大于
