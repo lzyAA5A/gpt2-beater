@@ -23,32 +23,44 @@ class Shards:
     def __init__(self, paths, block=2048):
         self.arrs = []
         self.n = []
+        self.masks = []          # optional <shard>.mask (uint8, same length) -> loss weights
         for p in paths:
             a = np.memmap(p, dtype=np.uint16, mode="r")
             self.arrs.append(a)
             self.n.append(len(a))
+            mp = p + ".mask"
+            self.masks.append(np.memmap(mp, dtype=np.uint8, mode="r") if os.path.exists(mp) else None)
         self.total = sum(self.n)
         # weight of each shard proportional to its size
         self.cum = np.cumsum(self.n) / self.total
         self.block = block
+        self.has_masks = any(m is not None for m in self.masks)
 
     def get_batch(self, batch, seq, device, rng, fixed_start=None):
-        """Returns (x, y) int64 [batch, seq]. fixed_start -> deterministic windows."""
+        """Returns (x, y, w) int64/float32 [batch, seq]. fixed_start -> deterministic windows.
+        w is None unless the shards carry .mask files (SFT: 1 = count this token in the loss)."""
         x = np.empty((batch, seq), dtype=np.int64)
         y = np.empty((batch, seq), dtype=np.int64)
+        w = np.empty((batch, seq), dtype=np.float32) if self.has_masks else None
         for i in range(batch):
             if fixed_start is not None:
                 start = fixed_start + i * seq
+                si = 0
             else:
                 si = int(np.searchsorted(self.cum, rng.random()))
                 start = int(rng.integers(0, max(1, self.n[si] - seq - 2)))
-            a = self.arrs[si] if fixed_start is None else self.arrs[0]
+            a = self.arrs[si]
             chunk = np.asarray(a[start:start + seq + 1], dtype=np.int64)
             x[i] = chunk[:seq]
             y[i] = chunk[1:seq + 1]
+            if w is not None:
+                m = self.masks[si]
+                w[i] = (np.asarray(m[start:start + seq + 1], dtype=np.float32)[1:seq + 1]
+                        if m is not None else 1.0)
         return (
             torch.from_numpy(x).to(device, non_blocking=True),
             torch.from_numpy(y).to(device, non_blocking=True),
+            None if w is None else torch.from_numpy(w).to(device, non_blocking=True),
         )
 
 
@@ -68,10 +80,10 @@ def evaluate(model, val, args, device, eval_batches=8):
     model.eval()
     losses = []
     for b in range(eval_batches):
-        x, y = val.get_batch(args.micro_batch, args.seq_len, device, None,
-                             fixed_start=b * args.micro_batch * args.seq_len)
+        x, y, w = val.get_batch(args.micro_batch, args.seq_len, device, None,
+                                fixed_start=b * args.micro_batch * args.seq_len)
         with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
-            loss = model(x, y, loss_chunk=args.loss_chunk)
+            loss = model(x, y, loss_chunk=args.loss_chunk, weights=w)
         losses.append(float(loss))
     model.train()
     return float(np.mean(losses))
@@ -178,9 +190,9 @@ def main():
         opt.zero_grad(set_to_none=True)
         loss_acc = 0.0
         for _ in range(args.grad_accum):
-            x, y = train_data.get_batch(args.micro_batch, args.seq_len, device, rng)
+            x, y, w = train_data.get_batch(args.micro_batch, args.seq_len, device, rng)
             with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
-                loss = model(x, y, loss_chunk=args.loss_chunk)
+                loss = model(x, y, loss_chunk=args.loss_chunk, weights=w)
             (loss / args.grad_accum).backward()
             loss_acc += float(loss)
         if args.grad_clip > 0:

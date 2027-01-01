@@ -1,0 +1,28 @@
+[train] params=84,641,920 non_emb=63,670,400
+[train] train tokens=0.040B shards=2 val tokens=0.754B
+[train] seq=1024 micro=4 accum=8 tokens/iter=32768
+[train] resumed from out\model_final.pt at iter 94000 best_val 3.0878
+F:\1231\gpt2-beater\train\train.py:197: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  loss_acc += float(loss)
+[train] iter 94040/94640 loss 2.9087 smooth 2.8393 lr 9.98e-05 23.2k tok/s elapsed 0.9m eta 0.2h
+[train] iter 94080/94640 loss 2.6525 smooth 2.7914 lr 9.80e-05 22.8k tok/s elapsed 1.9m eta 0.2h
+[train] iter 94120/94640 loss 2.8606 smooth 2.7384 lr 9.45e-05 22.3k tok/s elapsed 2.9m eta 0.2h
+[train] iter 94160/94640 loss 2.7345 smooth 2.7318 lr 8.93e-05 22.1k tok/s elapsed 3.9m eta 0.2h
+[train] iter 94200/94640 loss 2.9823 smooth 2.7242 lr 8.27e-05 21.8k tok/s elapsed 4.9m eta 0.2h
+[train] eval iter 94200 val_loss 3.1895 ppl 24.28
+[train] iter 94240/94640 loss 2.6821 smooth 2.7175 lr 7.50e-05 21.2k tok/s elapsed 5.9m eta 0.2h
+[train] iter 94280/94640 loss 2.7563 smooth 2.7253 lr 6.65e-05 21.2k tok/s elapsed 6.9m eta 0.2h
+[train] iter 94320/94640 loss 2.7553 smooth 2.7180 lr 5.75e-05 20.6k tok/s elapsed 8.0m eta 0.1h
+[train] iter 94360/94640 loss 2.8483 smooth 2.6647 lr 4.84e-05 20.6k tok/s elapsed 9.1m eta 0.1h
+[train] iter 94400/94640 loss 2.6487 smooth 2.6400 lr 3.96e-05 20.6k tok/s elapsed 10.1m eta 0.1h
+[train] eval iter 94400 val_loss 3.1839 ppl 24.14
+[train] iter 94440/94640 loss 2.6990 smooth 2.6779 lr 3.14e-05 20.2k tok/s elapsed 11.2m eta 0.1h
+[train] iter 94480/94640 loss 2.8396 smooth 2.6817 lr 2.42e-05 20.7k tok/s elapsed 12.3m eta 0.1h
+[train] iter 94520/94640 loss 2.7188 smooth 2.6387 lr 1.82e-05 20.3k tok/s elapsed 13.3m eta 0.1h
+[train] iter 94560/94640 loss 2.6083 smooth 2.6456 lr 1.37e-05 20.0k tok/s elapsed 14.4m eta 0.0h
+[train] iter 94600/94640 loss 2.5976 smooth 2.6281 lr 1.10e-05 20.7k tok/s elapsed 15.5m eta 0.0h
+[train] eval iter 94600 val_loss 3.1786 ppl 24.01
+[train] iter 94640/94640 loss 2.4176 smooth 2.6002 lr 1.00e-05 19.8k tok/s elapsed 16.6m eta 0.0h
+[train] done iter 94640 tokens 3.101B in 0.28h
+[train] done

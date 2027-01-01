@@ -197,7 +197,7 @@ class Llama(nn.Module):
             n -= self.embed.weight.numel()
         return n
 
-    def forward(self, idx, targets=None, loss_chunk=256):
+    def forward(self, idx, targets=None, loss_chunk=256, weights=None):
         B, T = idx.shape
         x = self.embed(idx)
         cos, sin = self.rope_cos, self.rope_sin
@@ -216,13 +216,21 @@ class Llama(nn.Module):
         n_tok = 0
         flat_x = x.reshape(-1, x.size(-1))
         flat_t = targets.reshape(-1)
+        flat_w = weights.reshape(-1) if weights is not None else None
         for i in range(0, flat_t.numel(), loss_chunk):
             xs = flat_x[i:i + loss_chunk]
             ts = flat_t[i:i + loss_chunk]
             logits = self.head(xs).float()
-            loss_sum = loss_sum + F.cross_entropy(logits, ts, reduction="sum")
-            n_tok += ts.numel()
-        return loss_sum / n_tok
+            if flat_w is None:
+                loss_sum = loss_sum + F.cross_entropy(logits, ts, reduction="sum")
+                n_tok += ts.numel()
+            else:
+                # SFT: only count the tokens whose weight is 1 (assistant turns)
+                w = flat_w[i:i + loss_chunk]
+                ce = F.cross_entropy(logits, ts, reduction="none")
+                loss_sum = loss_sum + (ce * w).sum()
+                n_tok += float(w.sum())
+        return loss_sum / max(n_tok, 1.0)
 
     @torch.no_grad()
     def generate(self, idx, max_new=64, temp=1.0, top_k=None, eos_id=None):

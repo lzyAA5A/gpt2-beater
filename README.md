@@ -183,6 +183,40 @@ python run_cpu.py --repl            # 交互模式，回车即写
 | ❌ 代码 | 训练语料是 fineweb-edu + 维基，几乎无代码 → `def add(a, b): return` 输出乱码 |
 | ❌ 对话 | **base LM，没做指令微调**：它是「续写器」不是「助手」，别拿它当 ChatGPT |
 
+## 对话版（SFT）：从「续写器」到「会回话」
+
+预训练模型是 **base LM**——`hello` 对它只是「续写的起点」，所以会跑成维基百科 / 网页模板。
+而且为了打 WikiText-103，stage A/B 混了 39–40% 的 **PTB 风格**维基语料，导致生成里带
+` @-@ `、`( 1763–1779 )` 这种 PTB 排版。**这两件事都能用一轮 SFT 同时解决。**
+
+- 语料：SmolTalk（`smoltalk_all.jsonl`，messages 格式）+ 50% 自然 fineweb-edu 切片
+  （后者专门用来冲掉 PTB 排版）
+- 模板（词表只有 `<|endoftext|>`，所以用纯文本角色标记）：
+  `<|endoftext|>User: {q}\nAssistant: {a}\n<|endoftext|>User: …`
+- **只对 assistant 的 token 记 loss**（`train/model.py` 的
+  `forward(idx, targets, loss_chunk, weights=None)` + `train/train.py` 读 `<shard>.mask`）
+  —— 模型学的是「怎么回答」，不是「怎么提问」
+- 规模：20M token / 640 iter / **16.6 分钟**，lr 1e-4→1e-5，从 `out/model_final.pt` 起
+- 权重：**`out/model_chat_fp16.pt`**（161.5 MiB），入口 `python run_chat.py`
+
+同一模板下的前后对照（完整对照见 `logs/chat_samples_before.txt` / `logs/chat_samples.txt`）：
+
+| | `USER: hello` 的回答 |
+|---|---|
+| SFT 前 | `Lori` / `Send an email or text with a link to the corresponding article.` / `Categories: Social Media` / `Copyright © 2018 Internet Press, Inc.` |
+| SFT 后 | `Hello, I'm sorry for any confusion. Please let me know if you have any questions.` |
+
+已经拿到的：**PTB 排版消失**、学会了对话形式（问候 / 分点 / 编号 / 小标题）、多轮上下文能接。
+没拿到的（**必须说清楚**）：**事实性仍然不可靠** ——
+`What is the capital of France?` → `The capital of France is the city of Le Havre…`。
+原因不是训练 bug，而是 84.6M 参数的物理上限 + 只有 16 分钟 SFT：
+它能学「说话的格式」，学不来「世界知识」。想要更稳的对话，需要更长的 SFT（约 2.2 h 一档，
+95M 指令 token）甚至更大的基座。
+
+两套权重都留着，别混：
+- `out/model_fp16.pt` —— **评测冠军**（BPB/PPL 双杀 GPT-2 的那份），是 base LM
+- `out/model_chat_fp16.pt` —— 对话版（SFT 后，BPB 数字不再适用，别再拿它打榜）
+
 ## FP8 / FP4 的实测结论（RTX 5060 = sm_120，Blackwell）
 
 原计划用 FP8/FP4（50 系擅长），也是张量核心的核心卖点。**实测后没有采用，依据在 `bench/`**：
@@ -231,6 +265,9 @@ gpt2-beater/
 │   ├── cpu_test.py         纯 CPU 体验测试（加载/延迟/吞吐/ce 一致性/样例）
 │   └── cpu_threads.py      CPU dtype × 线程数 调参矩阵
 ├── run_cpu.py              纯 CPU 流式生成入口（--repl 交互，含 rep_penalty / ngram 屏蔽）
+├── run_chat.py             对话入口（SFT 权重 + User/Assistant 模板，多轮，/reset /exit）
+│   └── tools/chat_test.py  固定 5 个对话 prompt 的对照测试
+│   └── tools/sft_prep.py   SmolTalk jsonl -> token bin + 逐 token loss mask
 ├── tools/                  下载 / 分词 / 看门狗 / 域适应脚本
 │   ├── ptbify.py           维基 parquet -> PTB 风格文本（@-@ / clitic / 标题 "= = = X = = ="）
 │   ├── deptb.py            PTB 风格文本 -> 自然排版（反证风格与内容是两个问题）
@@ -241,7 +278,8 @@ gpt2-beater/
 │   └── diag_*.py           评测失真定位（prep 换行 bug / KV-cache 逐层对照）
 ├── sample.py               生成样例
 └── out/
-    ├── model_fp16.pt       ✅ 最终权重（161.5 MiB / fp16，直接可跑 eval 与 sample）
+    ├── model_fp16.pt       ✅ 评测冠军权重（161.5 MiB / fp16，base LM）
+    ├── model_chat_fp16.pt  对话版权重（SFT 16.6 分钟，配合 run_chat.py）
     ├── model_final.pt      最终权重 fp32 存档（322 MB）
     ├── model_stageA.pt     stage A 结束权重
     ├── ckpt*.pt            含优化器的训练检查点
@@ -268,7 +306,14 @@ pwsh -File tools\anneal.ps1 -InitFrom out\model_stageA.pt -TrainGlob data\tok3b\
 # 4) 评测（GPT-2 基线 + 本模型，同一协议）
 python eval\compare.py          # -> data\final_compare.txt（默认用 out\model_fp16.pt）
 python sample.py --ckpt out\model_fp16.pt
-python run_cpu.py --repl        # 纯 CPU 交互使用
+python run_cpu.py --repl        # 纯 CPU 交互使用（base LM，续写模式）
+
+# 5) 对话版（可选）：SFT 数据 + 16.6 分钟微调
+python tools\sft_prep.py --files "F:\1231\chat-llm\data\corpus\smoltalk_*.jsonl" --out data\sft --max-tokens 20000000
+python train\train.py --out out_sft_pilot --train-glob "data\sft_pilot\*.bin" --val-glob "data\tok\val_*.bin" `
+  --init-from out\model_final.pt --max-iters 94640 --warmup-iters 94020 --lr 1e-4 --min-lr 1e-5 `
+  --micro-batch 4 --grad-accum 8 --eval-every 200 --loss-chunk 2048
+python run_chat.py              # 对话入口（用 out\model_chat_fp16.pt）
 ```
 
 ## 环境事实（本机实测）

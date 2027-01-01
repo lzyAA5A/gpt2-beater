@@ -2,12 +2,17 @@
 data/
 
 # 训练检查点（968 MB / 个，含优化器状态）与 fp32 权重存档
-# 只有 fp16 交付权重进仓库（走 Git LFS）
+# 只有两份 fp16 交付权重进仓库（走 Git LFS）：
+#   out/model_fp16.pt       —— 评测冠军（base LM）
+#   out/model_chat_fp16.pt  —— 对话版（SFT 后）
 out/*
 !out/model_fp16.pt
+!out/model_chat_fp16.pt
 
 __pycache__/
 *.pyc
 *.tmp
 
 out_smoke/
+out_sft_pilot/
+out_sftsmoke/
