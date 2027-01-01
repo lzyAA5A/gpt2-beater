@@ -147,6 +147,42 @@ Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{
 
 训练曲线：`data/train.log`；看门狗日志：`data/watch.log`。
 
+## 纯 CPU 跑起来是什么体验（i9-14900HX 实测，`logs/cpu_bench.txt`）
+
+不需要显卡。`python run_cpu.py` 就能流式生成：
+
+```powershell
+python run_cpu.py --prompt "In 1969, the Apollo 11 mission" --max-new 128
+python run_cpu.py --repl            # 交互模式，回车即写
+```
+
+| 指标 | 实测值 |
+|---|---|
+| 内存 / 加载 | RSS **≈ 0.97 GB**（基线 0.48 GB），加载 **1.0 s** |
+| 首 token（prefill 短 prompt） | **40–50 ms** |
+| 持续生成（bf16 · 8 线程） | **50–62 tok/s**（≈17–20 ms/token） |
+| 长 prompt 661 tok prefill | fp32 · 24 线程 **309 ms** ｜ bf16 · 8 线程 2510 ms（差 8× ） |
+| 数值一致性 | CPU fp32 ce 3.2481 / bf16 3.2486（前 6144 token）≈ GPU 全量 3.2393 |
+
+**调参结论（`bench/cpu_threads.py`，细节见 `logs/cpu_bench.txt`）**：
+- **decode（逐 token、内存带宽受限）→ bf16 + 8 线程最快**（56 tok/s）；
+  **prefill（一次前向、matmul 受限）→ fp32 + 24 线程最快**（661 token 只要 309 ms，
+  而 bf16 要 2510 ms，这颗 CPU 上 bf16 GEMM 没有好 kernel）。
+- **线程不是越多越好**：decode 用 24 线程比 8 线程慢 57% —— 小模型在 CPU 上卡的是线程同步，
+  不是算力。日常聊天就用默认（bf16/8 线程），喂长文再用 `--dtype fp32 --threads 24`。
+- 默认已开 `--rep-penalty 1.15 --no-repeat-ngram 4`：不加的话句子级重复很重，
+  加上后明显缓解（同一 prompt 对照见下）。
+
+### 质量体检（诚实记录）
+
+| | 表现 |
+|---|---|
+| ✅ 能写 | 英文百科/议论文体连续段落；`Q: … A:` 形式能答常识（"capital of France" → Paris） |
+| ⚠️ 事实 | 随后开始编数字（"population of France was 1.7 billion in 2011"） |
+| ⚠️ 重复 | 默认采样下句子级重复明显；rep_penalty 1.15 + no_repeat_ngram 4 后好很多 |
+| ❌ 代码 | 训练语料是 fineweb-edu + 维基，几乎无代码 → `def add(a, b): return` 输出乱码 |
+| ❌ 对话 | **base LM，没做指令微调**：它是「续写器」不是「助手」，别拿它当 ChatGPT |
+
 ## FP8 / FP4 的实测结论（RTX 5060 = sm_120，Blackwell）
 
 原计划用 FP8/FP4（50 系擅长），也是张量核心的核心卖点。**实测后没有采用，依据在 `bench/`**：
@@ -192,6 +228,9 @@ gpt2-beater/
 │   ├── eval_bpb.py         统一 BPB/PPL 评测（--which ours|gpt2）
 │   └── compare.py          跑完整对比并打印表格
 ├── bench/                  算力/FP8 基准（bench_fp8.py, probe_fp8.py, bench_step.py）
+│   ├── cpu_test.py         纯 CPU 体验测试（加载/延迟/吞吐/ce 一致性/样例）
+│   └── cpu_threads.py      CPU dtype × 线程数 调参矩阵
+├── run_cpu.py              纯 CPU 流式生成入口（--repl 交互，含 rep_penalty / ngram 屏蔽）
 ├── tools/                  下载 / 分词 / 看门狗 / 域适应脚本
 │   ├── ptbify.py           维基 parquet -> PTB 风格文本（@-@ / clitic / 标题 "= = = X = = ="）
 │   ├── deptb.py            PTB 风格文本 -> 自然排版（反证风格与内容是两个问题）
@@ -229,6 +268,7 @@ pwsh -File tools\anneal.ps1 -InitFrom out\model_stageA.pt -TrainGlob data\tok3b\
 # 4) 评测（GPT-2 基线 + 本模型，同一协议）
 python eval\compare.py          # -> data\final_compare.txt（默认用 out\model_fp16.pt）
 python sample.py --ckpt out\model_fp16.pt
+python run_cpu.py --repl        # 纯 CPU 交互使用
 ```
 
 ## 环境事实（本机实测）
