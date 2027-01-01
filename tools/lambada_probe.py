@@ -20,7 +20,23 @@ from eval_bpb import GPT2Runner, OursRunner, tok_gpt2, tok_ours  # noqa: E402
 from eval_extra import enc, norm_word  # noqa: E402
 
 MAX_LEN = 1024
-N = int(sys.argv[1]) if len(sys.argv) > 1 else 400
+
+# 用法: python tools/lambada_probe.py [n_examples] [--ckpt out/model_fp16.pt] [--only ours]
+_ckpt = os.path.join(BASE, "out", "model_fp16.pt")
+_only = ""
+_args = [a for a in sys.argv[1:]]
+N = 400
+i = 0
+while i < len(_args):
+    if _args[i] == "--ckpt":
+        _ckpt = _args[i + 1]
+        i += 2
+    elif _args[i] == "--only":
+        _only = _args[i + 1]
+        i += 2
+    else:
+        N = int(_args[i])
+        i += 1
 
 
 @torch.no_grad()
@@ -73,10 +89,15 @@ def main():
     t = pq.read_table(os.path.join(BASE, "data", "bench", "lambada_test.parquet"))
     texts = t.column("text").to_pylist()[:N]
     tk_o = tok_ours(os.path.join(BASE, "data", "tok", "tok.json"))
-    m_o = OursRunner(os.path.join(BASE, "out", "model_fp16.pt"), "cuda").model
+    m_o = OursRunner(_ckpt, "cuda").model
     tk_g = tok_gpt2()
     m_g = GPT2Runner("cuda").model
-    for which, tk, model, pad in (("ours", tk_o, m_o, 0), ("gpt2", tk_g, m_g, 50256)):
+    pairs = []
+    if _only != "gpt2":
+        pairs.append(("ours", tk_o, m_o, 0))
+    if _only != "ours":
+        pairs.append(("gpt2", tk_g, m_g, 50256))
+    for which, tk, model, pad in pairs:
         exs = []
         for text in texts:
             ctx_text, gold = text.rstrip().rsplit(" ", 1)
