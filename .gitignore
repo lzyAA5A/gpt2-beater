@@ -9,6 +9,9 @@ out/*
 !out/model_fp16.pt
 !out/model_chat_fp16.pt
 
+# Round-4（补短板）的断点：968 MB，不进仓库（免费 LFS 配额 1 GB，且它是中途态不是交付物）
+out4/
+
 __pycache__/
 *.pyc
 *.tmp
